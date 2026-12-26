@@ -31,6 +31,7 @@ button{cursor:pointer;background:none;border:0;padding:0;min-height:44px;text-al
 #seg0{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:4px}#seg0 svg{width:18px;height:17px;fill:light-dark(#d9a800,#ffd84a);flex:none}
 #eu{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:700;max-width:50%}#en{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#eu i,#qm i{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;background:light-dark(#101418,#ffd84a);color:light-dark(#ffd84a,#101418)}
 #dl p{color:var(--soft);margin-bottom:12px}#ll a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:8px 16px;margin-bottom:10px;border:2px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}#ll b{display:block;line-height:1.25}#ll small{color:var(--soft);font-size:14px}#ll span+span{font-weight:700;flex:none}
+#dp{text-align:center}#dp h2{margin-bottom:6px}#dp .n{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2}#dp #pX{color:var(--soft);margin:4px 0 18px}
 #qm{margin:14px 0}#qm div{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px}#qm b{display:block;line-height:1.25}#qm small{color:var(--soft);font-size:14px}
 #hero{padding:8px 20px 14px}#hero .nav{margin-inline:-12px}
 .nav{display:flex;align-items:center;justify-content:space-between}
@@ -152,6 +153,7 @@ body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 <dialog id="dv" aria-labelledby="wT"><h2 id="wT"></h2><div id="vw"></div><div class="act"><button type="button" class="main" id="ve">Enviar</button><button type="button" class="x" id="vx">Apagar comprovante</button><button type="button" class="x" id="vf">Fechar</button></div></dialog>
 <dialog id="da" aria-labelledby="aT"><img src="logo-192.png" alt=""><h2 id="aT" style="margin:0">CasalUp</h2><p id="ae"></p><div id="qm"></div><button type="button" class="li" id="av">Avisos de vencimento</button><button type="button" class="li" id="troca">Trocar a senha</button><button type="button" class="li" id="pede" hidden>Voltar a pedir a senha neste celular</button><button type="button" class="li" id="sair">Sair da conta</button><button type="button" class="li" id="af">Fechar</button></dialog>
 <dialog id="dl" aria-labelledby="lT"><h2 id="lT">Avisos de vencimento</h2><p>O aviso vai para a sua agenda do Google, todo mês, às 19h, na véspera. Toque no dia e depois em Salvar na agenda.</p><div id="ll"></div><div class="act"><button type="button" class="x" id="lf">Fechar</button></div></dialog>
+<dialog id="dp" aria-labelledby="pT"><h2 id="pT"></h2><p class="n" id="pV"></p><p id="pX"></p><div class="act"><button type="button" class="main" id="pS"></button><button type="button" class="x" id="pN">Cancelar</button></div></dialog>
 <dialog id="di" aria-labelledby="iT"><form id="fi">
 <h2 id="iT"></h2><label>Tudo que entra: salário, comissão, extras<input id="iv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>
 <div class="act"><button class="main">Salvar</button><button type="button" class="x" id="ican">Cancelar</button></div>
@@ -245,13 +247,19 @@ function put(id,o){ // o=null apaga
 function toast(m,undo){clearTimeout(tt);const t=$('toast');t.hidden=false;t.firstElementChild.textContent=m;const b=t.lastElementChild;b.hidden=!undo;b.onclick=()=>{undo();t.hidden=true};tt=setTimeout(()=>t.hidden=true,6000)}
 
 const paga=(b,k,o)=>{const x=val(b,k),n=new Date();if(o.v==null){o.v=x.v;o.a=1}o.paid=key(n)+'-'+pad(n.getDate());if(eu)o.por=eu.nome};
+// Tocar na bolinha só pergunta; a conta muda depois da confirmação
+let pid=null;
+function confirma(id){const b=S[id],o=b.m?.[view],pg=o?.paid;pid=id;$('pT').textContent=pg?`${b.name} não foi paga?`:`Você já pagou ${b.name}?`;$('pV').textContent=brl(val(b,view).v);
+ $('pX').textContent=pg?'Ela volta para a lista de contas a pagar.':'Conta de '+nome(view)+', vence dia '+b.day+'.';$('pS').textContent=pg?'Voltar para não paga':'Sim, já paguei';$('dp').showModal()}
+$('pS').onclick=()=>{const id=pid;$('dp').close();if(S[id])troca_(id)};$('pN').onclick=()=>$('dp').close();
+function troca_(id){const b=clone(S[id]);b.m??={};const o=b.m[view]||{};
+  if(o.paid){delete o.paid;delete o.por;if(o.a){delete o.v;delete o.a}if(Object.keys(o).length)b.m[view]=o;else delete b.m[view]}
+  else{paga(b,view,o);b.m[view]=o}
+  const was=put(id,b);if(o.paid)toast(b.name+' paga',()=>put(id,was))}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-pay],[data-ed],[data-c],[data-t]');if(!t)return;const d=t.dataset;
  if(d.c){const i=+d.c;pick.has(i)?pick.delete(i):pick.add(i);chips();$('chips').children[i].focus()}
  if(d.t)setT(d.t);if(d.ed)open_(d.ed);
- if(d.pay){const b=clone(S[d.pay]);b.m??={};const o=b.m[view]||{};
-  if(o.paid){delete o.paid;delete o.por;if(o.a){delete o.v;delete o.a}if(Object.keys(o).length)b.m[view]=o;else delete b.m[view]}
-  else{paga(b,view,o);b.m[view]=o}
-  const was=put(d.pay,b);if(o.paid)toast(b.name+' paga',()=>put(d.pay,was))}});
+ if(d.pay)confirma(d.pay)});
 $('go').onclick=()=>{const l=[...pick];pick.clear();l.forEach(i=>put(uid(),{k:'bill',name:BASE[i][0],amount:BASE[i][1],day:10,type:'fixa',vari:!['Aluguel','Internet','Celular','Escola','Carro','Streaming'].includes(BASE[i][0]),from:view,m:{}}))};
 const go=n=>{view=add(view,n);first=false;draw()};$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);$('old').onclick=()=>go(-1);
 
@@ -372,7 +380,7 @@ const emb=async(p,sal)=>[...new Uint8Array(await crypto.subtle.deriveBits({name:
 $('pk').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'x'].map(n=>n===''?'<button type="button" class="t" data-k="v" hidden>Voltar</button><span></span>':n==='x'?'<button type="button" class="t" data-k="x">Apagar</button>':`<button type="button" data-k="${n}">${n}</button>`).join('');
 const vol=$('pk').querySelector('[data-k=v]'),pts=()=>[...$('pd').children].forEach((i,n)=>i.classList.toggle('c',n<dig.length));
 function trancar(m,msg=''){modo=m;dig='';pts();$('pt').textContent={abre:'Digite a senha',cria:'Crie uma senha de 4 números',repete:'Digite de novo para confirmar'}[m];$('pm').textContent=msg;$('pl').hidden=m==='cria';
- vol.hidden=!(aberto&&m!=='abre');vol.nextElementSibling.hidden=!vol.hidden;for(const d of['dlg','di','dc','dv','da','dl'])$(d).close();$('pin').hidden=false;document.body.classList.add('tr')}
+ vol.hidden=!(aberto&&m!=='abre');vol.nextElementSibling.hidden=!vol.hidden;for(const d of['dlg','di','dc','dv','da','dl','dp'])$(d).close();$('pin').hidden=false;document.body.classList.add('tr')}
 // "Não pedir mais neste celular": guarda só o código da senha atual. Trocar a senha faz todos os celulares pedirem de novo
 const lembra=v=>{try{if(v===undefined)return!!S.senha&&localStorage.lembra===S.senha.s;v?localStorage.lembra=v:localStorage.removeItem('lembra')}catch{return false}};
 function destrancar(){aberto=true;modo='';dig=novo='';$('pin').hidden=true;document.body.classList.remove('tr');if(ready)recebe()}
