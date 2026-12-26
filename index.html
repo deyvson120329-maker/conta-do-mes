@@ -124,12 +124,12 @@ label{display:block;font-weight:700;margin-bottom:14px}label input{margin-top:4p
 #pin{position:fixed;inset:0;z-index:9;background:var(--tom),var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;text-align:center}
 body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 #pt{font-size:26px;font-weight:800;line-height:1.15}#pm{min-height:24px;font-weight:700}
-#pin img,#login img,#da img{width:84px;height:84px;border-radius:22px;display:block}#login img{margin-bottom:18px}@media(max-height:690px){#pin img{display:none}}
+#pin img,#login img,#da img{width:84px;height:84px;border-radius:22px;display:block}#login img{margin-bottom:18px}#pl{display:flex;align-items:center;gap:12px;min-height:44px;margin:0}#pl input{width:26px;height:26px;min-height:0;margin:0;flex:none;accent-color:light-dark(#101418,#ffd84a)}@media(max-height:760px){#pin{gap:14px}#pin img{display:none}#pin #pk{gap:10px 20px;grid-template-columns:repeat(3,66px)}#pin #pk button{height:66px}}
 #pd{display:flex;gap:18px}#pd i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink)}#pd i.c{background:var(--ink)}
 #pk{display:grid;grid-template-columns:repeat(3,76px);gap:14px}#pk button{height:76px;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:28px;font-weight:700;text-align:center}
 #pk .t{background:none;font-size:15px}#pk button:active{background:color-mix(in srgb,var(--ink) 20%,transparent)}
 </style>
-<section id="pin" hidden aria-labelledby="pt"><img src="logo-192.png" alt=""><p id="pt"></p><div id="pd" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="pm" role="status"></p><div id="pk"></div></section>
+<section id="pin" hidden aria-labelledby="pt"><img src="logo-192.png" alt=""><p id="pt"></p><div id="pd" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="pm" role="status"></p><div id="pk"></div><label id="pl"><input type="checkbox" id="pc">Não pedir mais neste celular</label></section>
 <dialog id="dlg" aria-labelledby="dT"><form id="f">
 <h2 id="dT"></h2>
 <label>Nome<input id="fn" placeholder="luz 180 dia 10" autocomplete="off" maxlength="60"></label>
@@ -145,7 +145,7 @@ body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 </form></dialog>
 <dialog id="dc" aria-labelledby="cT"><h2 id="cT">De qual conta é o comprovante?</h2><p>Toque na conta. Ela já fica como paga.</p><div id="cl"></div><div class="act" style="margin-top:12px"><button type="button" class="x" id="cc">Cancelar</button></div></dialog>
 <dialog id="dv" aria-labelledby="wT"><h2 id="wT"></h2><div id="vw"></div><div class="act"><button type="button" class="main" id="ve">Enviar</button><button type="button" class="x" id="vx">Apagar comprovante</button><button type="button" class="x" id="vf">Fechar</button></div></dialog>
-<dialog id="da" aria-labelledby="aT"><img src="logo-192.png" alt=""><h2 id="aT" style="margin:0">CasalUp</h2><p id="ae"></p><button type="button" class="li" id="troca">Trocar a senha</button><button type="button" class="li" id="sair">Sair da conta</button><button type="button" class="li" id="af">Fechar</button></dialog>
+<dialog id="da" aria-labelledby="aT"><img src="logo-192.png" alt=""><h2 id="aT" style="margin:0">CasalUp</h2><p id="ae"></p><button type="button" class="li" id="troca">Trocar a senha</button><button type="button" class="li" id="pede" hidden>Voltar a pedir a senha neste celular</button><button type="button" class="li" id="sair">Sair da conta</button><button type="button" class="li" id="af">Fechar</button></dialog>
 <dialog id="di" aria-labelledby="iT"><form id="fi">
 <h2 id="iT"></h2><label>Tudo que entra: salário, comissão, extras<input id="iv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>
 <div class="act"><button class="main">Salvar</button><button type="button" class="x" id="ican">Cancelar</button></div>
@@ -275,7 +275,7 @@ const vai=a=>{aba=a;draw();scrollTo(0,0)};$('tr').onclick=()=>vai('res');$('tp')
 $('res').onclick=e=>{const t=e.target.closest('[data-mes]');if(t){view=t.dataset.mes;first=false;draw();$('res').querySelector('[aria-pressed=true]').focus()}};
 $('rec').onclick=e=>{const t=e.target.closest('[data-rc]');if(t)abre(t.dataset.rc,t.dataset.k,t.dataset.i)};
 $('novo').onclick=()=>open_(null);$('tc').onclick=()=>{if(aba==='contas'&&casaM)view=casaM;vai('contas')};
-$('ta').onclick=()=>$('da').showModal();$('af').onclick=()=>$('da').close();
+$('ta').onclick=()=>{$('pede').hidden=!lembra();$('da').showModal()};$('pede').onclick=()=>{lembra('');$('pc').checked=false;$('da').close();toast('A senha volta a ser pedida neste celular')};$('af').onclick=()=>$('da').close();
 
 // Comprovantes: cada arquivo é um documento próprio (k:'comp'), baixado só quando alguém abre. O Firestore aceita até 1 MB por documento.
 const LIM=720000,b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
@@ -339,31 +339,33 @@ let modo='',dig='',novo='',aberto=false,saiu=0,erros=0,ate=0;
 const emb=async(p,sal)=>[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:200000,salt:new TextEncoder().encode(sal)},await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),256))].map(b=>b.toString(16).padStart(2,'0')).join('');
 $('pk').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'x'].map(n=>n===''?'<button type="button" class="t" data-k="v" hidden>Voltar</button><span></span>':n==='x'?'<button type="button" class="t" data-k="x">Apagar</button>':`<button type="button" data-k="${n}">${n}</button>`).join('');
 const vol=$('pk').querySelector('[data-k=v]'),pts=()=>[...$('pd').children].forEach((i,n)=>i.classList.toggle('c',n<dig.length));
-function trancar(m,msg=''){modo=m;dig='';pts();$('pt').textContent={abre:'Digite a senha',cria:'Crie uma senha de 4 números',repete:'Digite de novo para confirmar'}[m];$('pm').textContent=msg;
+function trancar(m,msg=''){modo=m;dig='';pts();$('pt').textContent={abre:'Digite a senha',cria:'Crie uma senha de 4 números',repete:'Digite de novo para confirmar'}[m];$('pm').textContent=msg;$('pl').hidden=m==='cria';
  vol.hidden=!(aberto&&m!=='abre');vol.nextElementSibling.hidden=!vol.hidden;for(const d of['dlg','di','dc','dv','da'])$(d).close();$('pin').hidden=false;document.body.classList.add('tr')}
+// "Não pedir mais neste celular": guarda só o código da senha atual. Trocar a senha faz todos os celulares pedirem de novo
+const lembra=v=>{try{if(v===undefined)return!!S.senha&&localStorage.lembra===S.senha.s;v?localStorage.lembra=v:localStorage.removeItem('lembra')}catch{return false}};
 function destrancar(){aberto=true;modo='';dig=novo='';$('pin').hidden=true;document.body.classList.remove('tr');if(ready)recebe()}
 async function tecla(k){if(!modo||modo==='espera')return;if(k==='v')return destrancar();if(k==='x'){dig=dig.slice(0,-1);return pts()}
  if(modo==='abre'&&Date.now()<ate){$('pm').textContent=`Muitas tentativas. Espere ${Math.ceil((ate-Date.now())/1000)} segundos.`;return}
  if(dig.length>3)return;dig+=k;pts();$('pm').textContent='';if(dig.length<4)return;
  const m=modo,p=dig;modo='espera';await new Promise(r=>setTimeout(r,120));
  if(m==='cria'){novo=p;return trancar('repete')}
- if(m==='repete'){if(p!==novo)return trancar('cria','Não bateu. Crie de novo.');const s=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16)).join('');const h=await emb(p,s);put('senha',{k:'senha',s,h});destrancar();return toast('Senha criada. Vale para os dois celulares.')}
- const q=S.senha;if(q&&await emb(p,q.s)===q.h){erros=0;return destrancar()}
+ if(m==='repete'){if(p!==novo)return trancar('cria','Não bateu. Crie de novo.');const s=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16)).join('');const h=await emb(p,s);put('senha',{k:'senha',s,h});lembra($('pc').checked?s:'');destrancar();return toast('Senha criada. Vale para os dois celulares.')}
+ const q=S.senha;if(q&&await emb(p,q.s)===q.h){erros=0;if($('pc').checked)lembra(q.s);return destrancar()}
  if(++erros>=5){erros=0;ate=Date.now()+30000;return trancar('abre','Muitas tentativas. Espere 30 segundos.')}trancar('abre','Senha errada. Tente de novo.')}
 $('pk').onclick=e=>{const b=e.target.closest('[data-k]');if(b)tecla(b.dataset.k)};
 addEventListener('keydown',e=>{if(!modo)return;if(/^\d$/.test(e.key))tecla(e.key);if(e.key==='Backspace')tecla('x')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)saiu=Date.now();else if(ready&&aberto&&S.senha&&Date.now()-saiu>60000){aberto=false;trancar('abre')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saiu=Date.now();else if(ready&&aberto&&S.senha&&!lembra()&&Date.now()-saiu>60000){aberto=false;trancar('abre')}});
 $('troca').onclick=()=>trancar('cria');
 const say=m=>{$('hero').hidden=true;$('login').hidden=false;$('lm').textContent=m;$('pago').textContent=''};
 let stop,tm;
 window.contas={
  fora(login){aba='contas';stop?.();stop=null;ready=false;destrancar();aberto=false;S={};busy={};$('list').innerHTML='';$('falta').textContent='R$ –';escada(0,0);pinta(null);for(const i of['start','quick','inc','old'])$(i).hidden=true;
   $('da').close();$('gg').hidden=false;$('gg').textContent='Entrar com Google';say('Entre com o Google para abrir a lista.');$('gg').onclick=()=>login().catch(e=>{if(!/closed|cancelled/.test(e.code))say('Não consegui entrar. Tente de novo.')})},
- dentro(d,email,sair){db=d;base='casa';$('login').hidden=true;$('hero').hidden=false;$('ae').textContent=email;$('sair').onclick=sair;$('pago').textContent='Abrindo suas contas…';
+ dentro(d,email,sair){db=d;base='casa';$('login').hidden=true;$('hero').hidden=false;$('ae').textContent=email;$('sair').onclick=()=>{lembra('');$('pc').checked=false;sair()};$('pago').textContent='Abrindo suas contas…';
   tm=setTimeout(()=>{if(!ready)$('pago').textContent='Está demorando. Confira a internet.'},10000);
   stop=db.collection(base).onSnapshot(s=>{if(!ready&&s.metadata.fromCache&&!s.docs.length)return;clearTimeout(tm);
    const N={};s.docs.forEach(x=>N[x.id]=clone(x.data()));Object.keys(busy).forEach(i=>{if(S[i])N[i]=S[i];else delete N[i]});S=N;
-   if(!ready&&!N.senha&&s.metadata.fromCache)return;const f=!ready;ready=true;if(f){trancar(S.senha?'abre':'cria',S.senha?'':'Vale para os dois celulares.')}
+   if(!ready&&!N.senha&&s.metadata.fromCache)return;const f=!ready;ready=true;if(f){if(lembra())destrancar();else trancar(S.senha?'abre':'cria',S.senha?'':'Vale para os dois celulares.');navigator.storage?.persist?.().catch(()=>{})}
    if(f&&first&&!bills(view).length&&(bills(add(view,1)).length||(!Object.values(S).some(b=>b.k==='bill')&&new Date().getDate()>=20)))view=add(view,1);
    casaM??=view;draw()},e=>{clearTimeout(tm);const ng=e.code==='permission-denied';$('gg').hidden=!ng;$('gg').textContent='Entrar com outro e-mail';$('gg').onclick=sair;say(ng?`O e-mail ${email} não tem acesso a esta lista. Entre com o e-mail certo.`:'Não consegui abrir as contas. Confira a internet e abra de novo.')})}};
 // Instalar: botão próprio no Chrome; se o link abriu dentro de outro app, leva para o Chrome
