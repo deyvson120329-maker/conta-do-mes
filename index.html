@@ -176,7 +176,7 @@ function val(b,k){const o=b.m?.[k];if(o?.v!=null)return{v:o.v,e:!!o.a};const h=h
  if(!h.length)return{v:b.amount||0,e:!!b.vari};
  return b.vari?{v:Math.round(h.reduce((a,c)=>a+c,0)/h.length*100)/100,e:true}:{v:h.at(-1),e:false}}
 const bills=k=>Object.entries(S).filter(([i,b])=>b.k==='bill'&&k>=b.from&&(!b.end||k<b.end)&&(b.type!=='unica'||k===b.from)&&(b.type!=='parcela'||diff(k,b.start)<b.n)).map(([id,b])=>{
- const[y,m]=k.split('-').map(Number),d=Math.min(b.day,new Date(y,m,0).getDate());return{id,b,d,...val(b,k),paid:b.m?.[k]?.paid,part:b.m?.[k]?.paid?0:b.m?.[k]?.part||0,dt:new Date(y,m-1,d)}}).sort((a,b)=>a.d-b.d);
+ const[y,m]=k.split('-').map(Number),d=Math.min(b.day,new Date(y,m,0).getDate());return{id,b,d,...val(b,k),paid:b.m?.[k]?.paid,part:b.m?.[k]?.paid?0:b.m?.[k]?.part||0,dt:new Date(y,m-1,d)}}).sort((a,b)=>b.v-a.v||a.d-b.d);
 function when(r){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),q=Math.round((r.dt-t)/864e5);
  return q<0?'Atrasada, venceu dia '+r.d:q===0?'Vence hoje':q===1?'Vence amanhã':q<8?'Vence em '+q+' dias':'Vence dia '+r.d}
 const late=r=>!r.paid&&when(r)[0]==='A';
