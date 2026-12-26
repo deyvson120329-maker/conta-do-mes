@@ -7,8 +7,8 @@ import {config} from './config.js';
 const app=initializeApp(config),auth=getAuth(app);auth.languageCode='pt-BR';
 const fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});
 const db={
- collection:p=>({onSnapshot:(ok,erro)=>onSnapshot(query(collection(fs,p),where('k','in',['bill','renda','senha'])),{includeMetadataChanges:true},ok,erro)}),
+ collection:p=>({onSnapshot:(ok,erro)=>onSnapshot(query(collection(fs,p),where('k','in',['bill','renda','senha','quem'])),{includeMetadataChanges:true},ok,erro)}),
  doc:p=>({get:async()=>(await getDoc(doc(fs,p))).data(),set:o=>setDoc(doc(fs,p),o),delete:()=>deleteDoc(doc(fs,p))})
 };
 const entrar=()=>{const g=new GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});return signInWithPopup(auth,g)};
-onAuthStateChanged(auth,u=>u?contas.dentro(db,u.email,()=>signOut(auth)):contas.fora(entrar));
+onAuthStateChanged(auth,u=>u?contas.dentro(db,u.email,()=>signOut(auth),{id:u.uid,nome:u.displayName}):contas.fora(entrar));

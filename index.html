@@ -28,6 +28,8 @@ button{cursor:pointer;background:none;border:0;padding:0;min-height:44px;text-al
 <style>
 .top{padding-block:calc(14px + env(safe-area-inset-top,0px)) 0}
 .app{display:flex;align-items:center;gap:12px;margin-bottom:14px}.app img{width:46px;height:46px;border-radius:14px}.app b{font-size:20px;font-weight:800;letter-spacing:-.01em}
+#eu{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:700;max-width:50%}#en{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#eu i,#qm i{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;background:light-dark(#101418,#ffd84a);color:light-dark(#ffd84a,#101418)}
+#qm{margin:14px 0}#qm div{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px}#qm b{display:block;line-height:1.25}#qm small{color:var(--soft);font-size:14px}
 #hero{padding:8px 20px 14px}#hero .nav{margin-inline:-12px}
 .nav{display:flex;align-items:center;justify-content:space-between}
 .nav button{width:44px;display:grid;place-items:center}.nav h1{font-size:18px;font-weight:700}
@@ -40,7 +42,7 @@ button{cursor:pointer;background:none;border:0;padding:0;min-height:44px;text-al
 .inc b{font-weight:800;font-size:20px;white-space:nowrap}
 </style>
 <header class="top"><div class="w">
-<div class="app"><img src="logo-192.png" alt=""><b>CasalUp</b></div>
+<div class="app"><img src="logo-192.png" alt=""><b>CasalUp</b><button id="eu" hidden><span id="en"></span><i id="ei" aria-hidden="true"></i></button></div>
 <div class="card" id="hero"><div class="nav">
 <button id="prev" aria-label="Mês anterior"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
 <h1 id="mes"></h1>
@@ -145,7 +147,7 @@ body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 </form></dialog>
 <dialog id="dc" aria-labelledby="cT"><h2 id="cT">De qual conta é o comprovante?</h2><p>Toque na conta. Ela já fica como paga.</p><div id="cl"></div><div class="act" style="margin-top:12px"><button type="button" class="x" id="cc">Cancelar</button></div></dialog>
 <dialog id="dv" aria-labelledby="wT"><h2 id="wT"></h2><div id="vw"></div><div class="act"><button type="button" class="main" id="ve">Enviar</button><button type="button" class="x" id="vx">Apagar comprovante</button><button type="button" class="x" id="vf">Fechar</button></div></dialog>
-<dialog id="da" aria-labelledby="aT"><img src="logo-192.png" alt=""><h2 id="aT" style="margin:0">CasalUp</h2><p id="ae"></p><button type="button" class="li" id="troca">Trocar a senha</button><button type="button" class="li" id="pede" hidden>Voltar a pedir a senha neste celular</button><button type="button" class="li" id="sair">Sair da conta</button><button type="button" class="li" id="af">Fechar</button></dialog>
+<dialog id="da" aria-labelledby="aT"><img src="logo-192.png" alt=""><h2 id="aT" style="margin:0">CasalUp</h2><p id="ae"></p><div id="qm"></div><button type="button" class="li" id="troca">Trocar a senha</button><button type="button" class="li" id="pede" hidden>Voltar a pedir a senha neste celular</button><button type="button" class="li" id="sair">Sair da conta</button><button type="button" class="li" id="af">Fechar</button></dialog>
 <dialog id="di" aria-labelledby="iT"><form id="fi">
 <h2 id="iT"></h2><label>Tudo que entra: salário, comissão, extras<input id="iv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>
 <div class="act"><button class="main">Salvar</button><button type="button" class="x" id="ican">Cancelar</button></div>
@@ -275,7 +277,15 @@ const vai=a=>{aba=a;draw();scrollTo(0,0)};$('tr').onclick=()=>vai('res');$('tp')
 $('res').onclick=e=>{const t=e.target.closest('[data-mes]');if(t){view=t.dataset.mes;first=false;draw();$('res').querySelector('[aria-pressed=true]').focus()}};
 $('rec').onclick=e=>{const t=e.target.closest('[data-rc]');if(t)abre(t.dataset.rc,t.dataset.k,t.dataset.i)};
 $('novo').onclick=()=>open_(null);$('tc').onclick=()=>{if(aba==='contas'&&casaM)view=casaM;vai('contas')};
-$('ta').onclick=()=>{$('pede').hidden=!lembra();$('da').showModal()};$('pede').onclick=()=>{lembra('');$('pc').checked=false;$('da').close();toast('A senha volta a ser pedida neste celular')};$('af').onclick=()=>$('da').close();
+// Quem usa: cada pessoa tem um registro com o primeiro nome e a última vez que abriu o app
+let eu=null,marcou=0;
+const primeiro=(n,e)=>{const x=(n||e||'').trim().split(n?/\s+/:/[^a-zà-ú]/i)[0]||'Você';return x[0].toUpperCase()+x.slice(1)};
+function marca(){if(!eu||!ready||Date.now()-marcou<3e5)return;marcou=Date.now();db.doc(base+'/q-'+eu.id).set({k:'quem',nome:eu.nome,visto:new Date().toISOString()}).catch(()=>{})}
+const visto=t=>{const d=new Date(t),n=new Date(),z=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()),q=Math.round((z(n)-z(d))/864e5),h=pad(d.getHours())+':'+pad(d.getMinutes());return'Abriu '+(q<=0?'hoje':q===1?'ontem':'dia '+d.getDate()+'/'+pad(d.getMonth()+1))+' às '+h};
+function quem(){const L=Object.entries(S).filter(([i,x])=>x.k==='quem'&&i!=='q-'+eu.id).map(([,x])=>[x.nome,visto(x.visto)]);
+ $('qm').innerHTML=[[eu.nome,'Usando neste celular'],...L].map(([n,t])=>`<div><i>${esc(n[0])}</i><span><b>${esc(n)}</b><small>${esc(t)}</small></span></div>`).join('')}
+$('eu').onclick=()=>$('ta').click();
+$('ta').onclick=()=>{quem();$('pede').hidden=!lembra();$('da').showModal()};$('pede').onclick=()=>{lembra('');$('pc').checked=false;$('da').close();toast('A senha volta a ser pedida neste celular')};$('af').onclick=()=>$('da').close();
 
 // Comprovantes: cada arquivo é um documento próprio (k:'comp'), baixado só quando alguém abre. O Firestore aceita até 1 MB por documento.
 const LIM=720000,b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
@@ -354,20 +364,20 @@ async function tecla(k){if(!modo||modo==='espera')return;if(k==='v')return destr
  if(++erros>=5){erros=0;ate=Date.now()+30000;return trancar('abre','Muitas tentativas. Espere 30 segundos.')}trancar('abre','Senha errada. Tente de novo.')}
 $('pk').onclick=e=>{const b=e.target.closest('[data-k]');if(b)tecla(b.dataset.k)};
 addEventListener('keydown',e=>{if(!modo)return;if(/^\d$/.test(e.key))tecla(e.key);if(e.key==='Backspace')tecla('x')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)saiu=Date.now();else if(ready&&aberto&&S.senha&&!lembra()&&Date.now()-saiu>60000){aberto=false;trancar('abre')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return saiu=Date.now();marca();if(ready&&aberto&&S.senha&&!lembra()&&Date.now()-saiu>60000){aberto=false;trancar('abre')}});
 $('troca').onclick=()=>trancar('cria');
 const say=m=>{$('hero').hidden=true;$('login').hidden=false;$('lm').textContent=m;$('pago').textContent=''};
 let stop,tm;
 window.contas={
- fora(login){aba='contas';stop?.();stop=null;ready=false;destrancar();aberto=false;S={};busy={};$('list').innerHTML='';$('falta').textContent='R$ –';escada(0,0);pinta(null);for(const i of['start','quick','inc','old'])$(i).hidden=true;
+ fora(login){aba='contas';stop?.();stop=null;ready=false;destrancar();aberto=false;S={};busy={};$('list').innerHTML='';$('falta').textContent='R$ –';escada(0,0);pinta(null);for(const i of['start','quick','inc','old','eu'])$(i).hidden=true;
   $('da').close();$('gg').hidden=false;$('gg').textContent='Entrar com Google';say('Entre com o Google para abrir a lista.');$('gg').onclick=()=>login().catch(e=>{if(!/closed|cancelled/.test(e.code))say('Não consegui entrar. Tente de novo.')})},
- dentro(d,email,sair){db=d;base='casa';$('login').hidden=true;$('hero').hidden=false;$('ae').textContent=email;$('sair').onclick=()=>{lembra('');$('pc').checked=false;sair()};$('pago').textContent='Abrindo suas contas…';
+ dentro(d,email,sair,p){db=d;eu={id:p?.id||'x',nome:primeiro(p?.nome,email)};marcou=0;$('en').textContent=eu.nome;$('ei').textContent=eu.nome[0];$('eu').hidden=false;$('eu').setAttribute('aria-label',eu.nome+', abrir ajustes');base='casa';$('login').hidden=true;$('hero').hidden=false;$('ae').textContent=email;$('sair').onclick=()=>{lembra('');$('pc').checked=false;sair()};$('pago').textContent='Abrindo suas contas…';
   tm=setTimeout(()=>{if(!ready)$('pago').textContent='Está demorando. Confira a internet.'},10000);
   stop=db.collection(base).onSnapshot(s=>{if(!ready&&s.metadata.fromCache&&!s.docs.length)return;clearTimeout(tm);
    const N={};s.docs.forEach(x=>N[x.id]=clone(x.data()));Object.keys(busy).forEach(i=>{if(S[i])N[i]=S[i];else delete N[i]});S=N;
    if(!ready&&!N.senha&&s.metadata.fromCache)return;const f=!ready;ready=true;if(f){if(lembra())destrancar();else trancar(S.senha?'abre':'cria',S.senha?'':'Vale para os dois celulares.');navigator.storage?.persist?.().catch(()=>{})}
    if(f&&first&&!bills(view).length&&(bills(add(view,1)).length||(!Object.values(S).some(b=>b.k==='bill')&&new Date().getDate()>=20)))view=add(view,1);
-   casaM??=view;draw()},e=>{clearTimeout(tm);const ng=e.code==='permission-denied';$('gg').hidden=!ng;$('gg').textContent='Entrar com outro e-mail';$('gg').onclick=sair;say(ng?`O e-mail ${email} não tem acesso a esta lista. Entre com o e-mail certo.`:'Não consegui abrir as contas. Confira a internet e abra de novo.')})}};
+   casaM??=view;draw();marca();if($('da').open)quem()},e=>{clearTimeout(tm);$('eu').hidden=true;const ng=e.code==='permission-denied';$('gg').hidden=!ng;$('gg').textContent='Entrar com outro e-mail';$('gg').onclick=sair;say(ng?`O e-mail ${email} não tem acesso a esta lista. Entre com o e-mail certo.`:'Não consegui abrir as contas. Confira a internet e abra de novo.')})}};
 // Instalar: botão próprio no Chrome; se o link abriu dentro de outro app, leva para o Chrome
 {let pede=null;const app=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone,ua=navigator.userAgent,and=/Android/.test(ua),ios=/iPhone|iPad/.test(ua);
  const visto=()=>{try{return localStorage.naoinst==='1'}catch{return false}};
