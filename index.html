@@ -33,6 +33,7 @@ button{cursor:pointer;background:none;border:0;padding:0;min-height:44px;text-al
 .nav button{width:44px;display:grid;place-items:center}.nav h1{font-size:18px;font-weight:700}
 .top .lab{margin-top:6px;font-weight:700}
 .big{font-size:clamp(40px,12vw,56px);font-weight:800;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#ins{padding:18px;margin-top:14px;text-align:center}#ins b{font-size:18px;font-weight:800}#ins p{color:var(--soft);margin:4px 0 14px}#ins a{display:block;text-decoration:none;cursor:pointer}#ins button{width:100%;text-align:center;font-weight:700;color:var(--soft)}
 #esc{display:flex;align-items:flex-end;gap:5px;height:84px;margin:4px 0 10px}#esc i{flex:1;border-radius:5px 5px 0 0;background:color-mix(in srgb,var(--ink) 11%,transparent);transition:background .5s;position:relative}#esc i.c{background:var(--mes)}
 #esc svg{position:absolute;right:50%;bottom:calc(100% + 5px);transform:translateX(50%);width:24px;height:22px;fill:color-mix(in srgb,var(--ink) 18%,transparent)}#esc.ok svg{fill:var(--mes);animation:bate .5s ease-out}@keyframes bate{40%{transform:translateX(50%) scale(1.5)}}
 .inc{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:14px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
@@ -71,6 +72,7 @@ h2{font-size:16px;font-weight:700;color:var(--soft);margin:18px 4px 8px}
 #start .t{font-size:26px;font-weight:800;line-height:1.15;margin-bottom:8px}#start p{color:var(--soft)}#start .t{color:var(--ink)}#start .main{width:100%}
 </style>
 <main class="w">
+<div class="card" id="ins" hidden><b id="it"></b><p id="ix"></p><a class="main" id="ib"></a><button type="button" id="inx">Agora não</button></div>
 <section id="login" hidden><img src="logo-192.png" alt=""><p class="t">Contas da casa, em um lugar só</p><p id="lm">Entre com o Google para abrir a lista.</p><button class="main" id="gg">Entrar com Google</button></section>
 <button id="old" hidden></button>
 <section id="start" hidden>
@@ -364,6 +366,16 @@ window.contas={
    if(!ready&&!N.senha&&s.metadata.fromCache)return;const f=!ready;ready=true;if(f){trancar(S.senha?'abre':'cria',S.senha?'':'Vale para os dois celulares.')}
    if(f&&first&&!bills(view).length&&(bills(add(view,1)).length||(!Object.values(S).some(b=>b.k==='bill')&&new Date().getDate()>=20)))view=add(view,1);
    casaM??=view;draw()},e=>{clearTimeout(tm);const ng=e.code==='permission-denied';$('gg').hidden=!ng;$('gg').textContent='Entrar com outro e-mail';$('gg').onclick=sair;say(ng?`O e-mail ${email} não tem acesso a esta lista. Entre com o e-mail certo.`:'Não consegui abrir as contas. Confira a internet e abra de novo.')})}};
+// Instalar: botão próprio no Chrome; se o link abriu dentro de outro app, leva para o Chrome
+{let pede=null;const app=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone,ua=navigator.userAgent,and=/Android/.test(ua),ios=/iPhone|iPad/.test(ua);
+ const visto=()=>{try{return localStorage.naoinst==='1'}catch{return false}};
+ const mostra=(x,b,h)=>{if(app()||visto())return;$('it').textContent='Instale no celular';$('ix').textContent=x;$('ib').hidden=!b;$('ib').textContent=b;h?$('ib').href=h:$('ib').removeAttribute('href');$('ins').hidden=false};
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();pede=e;mostra('Vira um aplicativo na tela inicial e recebe os comprovantes do banco.','Instalar')});
+ addEventListener('appinstalled',()=>{$('ins').hidden=true});
+ $('ib').onclick=async e=>{if(!pede)return;e.preventDefault();const p=pede;pede=null;p.prompt();$('ins').hidden=true;await p.userChoice};
+ $('inx').onclick=()=>{$('ins').hidden=true;try{localStorage.naoinst='1'}catch{}};
+ if(ios)mostra('No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.','');
+ else if(and)setTimeout(()=>{if(!pede)mostra('Abra pelo Chrome para poder instalar. Se já instalou, abra pelo ícone.','Abrir no Chrome',`intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`)},5000)}
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }
 </script>
