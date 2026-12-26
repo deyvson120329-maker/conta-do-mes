@@ -58,7 +58,7 @@ h2{font-size:16px;font-weight:700;color:var(--soft);margin-top:18px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .chips button,.seg button{border:2px solid var(--line);border-radius:12px;padding:8px 16px;font-weight:700}
 [aria-pressed=true]{background:var(--yel);border-color:var(--yel)!important;color:var(--on)}
-#login p{color:var(--soft);margin-bottom:16px}#login .main{width:100%}#login .t{font-size:26px;font-weight:800;line-height:1.15;margin-bottom:8px;color:var(--ink)}#sair{display:block;margin:28px auto 0;color:var(--soft);font-size:14px}
+#login p{color:var(--soft);margin-bottom:16px}#login .main{width:100%}#login .t{font-size:26px;font-weight:800;line-height:1.15;margin-bottom:8px;color:var(--ink)}#sair,#troca{display:block;margin:4px auto 0;color:var(--soft);font-size:14px}
 #start .t{font-size:26px;font-weight:800;line-height:1.15;margin-bottom:8px}#start p{color:var(--soft)}#start .t{color:var(--ink)}#start .main{width:100%}
 </style>
 <main class="w">
@@ -71,6 +71,7 @@ h2{font-size:16px;font-weight:700;color:var(--soft);margin-top:18px}
 <button class="main" id="go" hidden></button>
 </section>
 <div id="list"></div>
+<button id="troca" hidden>Trocar a senha</button>
 <button id="sair" hidden>Sair da conta</button>
 </main>
 
@@ -91,6 +92,15 @@ label{display:block;font-weight:700;margin-bottom:14px}label input{margin-top:4p
 <form id="quick" hidden><div class="w"><input id="q" autocomplete="off" enterkeyhint="done" aria-label="Nova conta" placeholder="luz 180 dia 10"><button class="main">Adicionar</button></div></form>
 <div id="toast" role="status" hidden><span></span><button>Desfazer</button></div>
 
+<style>
+#pin{position:fixed;inset:0;z-index:9;background:var(--yel);color:var(--on);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;text-align:center}
+#pin :focus-visible{outline-color:var(--on)}body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
+#pt{font-size:26px;font-weight:800;line-height:1.15}#pm{min-height:24px;font-weight:700}
+#pd{display:flex;gap:18px}#pd i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--on)}#pd i.c{background:var(--on)}
+#pk{display:grid;grid-template-columns:repeat(3,76px);gap:14px}#pk button{height:76px;border-radius:50%;background:#10141814;font-size:28px;font-weight:700;text-align:center}
+#pk .t{background:none;font-size:15px}#pk button:active{background:#10141833}
+</style>
+<section id="pin" hidden aria-labelledby="pt"><p id="pt"></p><div id="pd" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="pm" role="status"></p><div id="pk"></div></section>
 <dialog id="dlg" aria-labelledby="dT"><form id="f">
 <h2 id="dT"></h2>
 <label>Nome<input id="fn" autocomplete="off" maxlength="60"></label>
@@ -203,17 +213,37 @@ $('quick').onsubmit=e=>{e.preventDefault();$('q').blur();open_(null,parse($('q')
 
 draw();
 
+// Senha de 4 números: só o embaralhado (hash) fica guardado, no Firestore, visível apenas para quem está liberado nas regras
+let modo='',dig='',novo='',aberto=false,saiu=0,erros=0,ate=0;
+const emb=async(p,sal)=>[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:200000,salt:new TextEncoder().encode(sal)},await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),256))].map(b=>b.toString(16).padStart(2,'0')).join('');
+$('pk').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'x'].map(n=>n===''?'<button type="button" class="t" data-k="v" hidden>Voltar</button><span></span>':n==='x'?'<button type="button" class="t" data-k="x">Apagar</button>':`<button type="button" data-k="${n}">${n}</button>`).join('');
+const vol=$('pk').querySelector('[data-k=v]'),pts=()=>[...$('pd').children].forEach((i,n)=>i.classList.toggle('c',n<dig.length));
+function trancar(m,msg=''){modo=m;dig='';pts();$('pt').textContent={abre:'Digite a senha',cria:'Crie uma senha de 4 números',repete:'Digite de novo para confirmar'}[m];$('pm').textContent=msg;
+ vol.hidden=!(aberto&&m!=='abre');vol.nextElementSibling.hidden=!vol.hidden;$('dlg').close();$('di').close();$('pin').hidden=false;document.body.classList.add('tr')}
+function destrancar(){aberto=true;modo='';dig=novo='';$('pin').hidden=true;document.body.classList.remove('tr')}
+async function tecla(k){if(!modo||modo==='espera')return;if(k==='v')return destrancar();if(k==='x'){dig=dig.slice(0,-1);return pts()}
+ if(modo==='abre'&&Date.now()<ate){$('pm').textContent=`Muitas tentativas. Espere ${Math.ceil((ate-Date.now())/1000)} segundos.`;return}
+ if(dig.length>3)return;dig+=k;pts();$('pm').textContent='';if(dig.length<4)return;
+ const m=modo,p=dig;modo='espera';await new Promise(r=>setTimeout(r,120));
+ if(m==='cria'){novo=p;return trancar('repete')}
+ if(m==='repete'){if(p!==novo)return trancar('cria','Não bateu. Crie de novo.');const s=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16)).join('');const h=await emb(p,s);put('senha',{k:'senha',s,h});destrancar();return toast('Senha criada. Vale para os dois celulares.')}
+ const q=S.senha;if(q&&await emb(p,q.s)===q.h){erros=0;return destrancar()}
+ if(++erros>=5){erros=0;ate=Date.now()+30000;return trancar('abre','Muitas tentativas. Espere 30 segundos.')}trancar('abre','Senha errada. Tente de novo.')}
+$('pk').onclick=e=>{const b=e.target.closest('[data-k]');if(b)tecla(b.dataset.k)};
+addEventListener('keydown',e=>{if(!modo)return;if(/^\d$/.test(e.key))tecla(e.key);if(e.key==='Backspace')tecla('x')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)saiu=Date.now();else if(ready&&aberto&&S.senha&&Date.now()-saiu>60000){aberto=false;trancar('abre')}});
+$('troca').onclick=()=>trancar('cria');
 const say=m=>{$('login').hidden=false;$('lm').textContent=m;$('pago').textContent=''};
 let stop,tm;
 window.contas={
- fora(login){stop?.();stop=null;ready=false;S={};busy={};$('list').innerHTML='';$('falta').textContent='R$ –';$('fill').style.width=0;for(const i of['start','quick','sair','inc','old'])$(i).hidden=true;
+ fora(login){stop?.();stop=null;ready=false;destrancar();aberto=false;S={};busy={};$('list').innerHTML='';$('falta').textContent='R$ –';$('fill').style.width=0;for(const i of['start','quick','sair','troca','inc','old'])$(i).hidden=true;
   $('gg').hidden=false;say('Entre com o Google para abrir a lista.');$('gg').onclick=()=>login().catch(e=>{if(!/closed|cancelled/.test(e.code))say('Não consegui entrar. Tente de novo.')})},
  dentro(d,email,sair){db=d;base='casa';$('login').hidden=true;$('sair').hidden=false;$('sair').onclick=sair;$('pago').textContent='Abrindo suas contas…';
   tm=setTimeout(()=>{if(!ready)$('pago').textContent='Está demorando. Confira a internet.'},10000);
   stop=db.collection(base).onSnapshot(s=>{if(!ready&&s.metadata.fromCache&&!s.docs.length)return;clearTimeout(tm);
    const N={};s.docs.forEach(x=>N[x.id]=clone(x.data()));Object.keys(busy).forEach(i=>{if(S[i])N[i]=S[i];else delete N[i]});S=N;
-   const f=!ready;ready=true;
-   if(f&&first&&!bills(view).length&&(bills(add(view,1)).length||(!Object.keys(S).length&&new Date().getDate()>=20)))view=add(view,1);
+   if(!ready&&!N.senha&&s.metadata.fromCache)return;const f=!ready;ready=true;if(f){$('troca').hidden=false;trancar(S.senha?'abre':'cria',S.senha?'':'Vale para os dois celulares.')}
+   if(f&&first&&!bills(view).length&&(bills(add(view,1)).length||(!Object.values(S).some(b=>b.k==='bill')&&new Date().getDate()>=20)))view=add(view,1);
    draw()},e=>{clearTimeout(tm);$('gg').hidden=true;say(e.code==='permission-denied'?`O e-mail ${email} não tem acesso a esta lista. Saia e entre com o e-mail certo.`:'Não consegui abrir as contas. Confira a internet e abra de novo.')})}};
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }
