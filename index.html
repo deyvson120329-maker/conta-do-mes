@@ -33,6 +33,7 @@ button{cursor:pointer;background:none;border:0;padding:0;min-height:44px;text-al
 #dl p{color:var(--soft);margin-bottom:12px}#ll a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:8px 16px;margin-bottom:10px;border:2px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}#ll b{display:block;line-height:1.25}#ll small{color:var(--soft);font-size:14px}#ll span+span{font-weight:700;flex:none}
 .seg2{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:12px;font-weight:700;text-align:center}#rec .seg2{margin:6px 0 4px;background:color-mix(in srgb,var(--bg) 66%,transparent)}
 #dp{text-align:center}#dp h2{margin-bottom:6px}#dp .n{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2}#dp #pX{color:var(--soft);margin:4px 0 18px}
+#toast span{min-width:0;flex:1}#toast button{flex:none}.row .ed{padding-block:10px}
 #qm{margin:14px 0}#qm div{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px}#qm b{display:block;line-height:1.25}#qm small{color:var(--soft);font-size:14px}
 #hero{padding:8px 20px 14px}#hero .nav{margin-inline:-12px}
 .nav{display:flex;align-items:center;justify-content:space-between}
@@ -146,16 +147,16 @@ body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 <label id="vari"><input type="checkbox" id="fa">O valor muda todo mês (uso a média)</label>
 <details id="mais"><summary>Mais opções</summary><div class="two" style="grid-template-columns:1fr 1fr"><label>Já paguei uma parte<input id="fj" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>Pago por onde<input id="fb" autocomplete="off" maxlength="30" list="bk" placeholder="Nubank"></label></div><datalist id="bk"></datalist>
 <label>Anotação<input id="fo" autocomplete="off" maxlength="120" placeholder="acaba em agosto"></label></details>
-<div id="comp"><b>Comprovante</b><div id="cv"></div><button type="button" id="ca">Anexar print</button><button type="button" id="cp">Anexar PDF</button><input type="file" id="cf" accept="image/*,application/pdf" hidden></div>
+<div id="comp"><b>Comprovante</b><div id="cv"></div><button type="button" id="ca">Anexar print</button><button type="button" id="cp">Anexar PDF</button><input type="file" id="cf" accept="image/*,application/pdf" multiple hidden></div>
 <p class="err" id="er" hidden></p>
 <div class="act"><button class="main">Salvar</button><button type="button" class="x" id="del"></button><button type="button" class="x" id="can">Cancelar</button></div>
 </form></dialog>
-<dialog id="dc" aria-labelledby="cT"><h2 id="cT">De qual conta é o comprovante?</h2><p>Toque na conta. Ela já fica como paga.</p><div id="cl"></div><div class="act" style="margin-top:12px"><button type="button" class="x" id="cc">Cancelar</button></div></dialog>
+<dialog id="dc" aria-labelledby="cT"><h2 id="cT">De qual conta é o comprovante?</h2><p id="cq"></p><div id="cl"></div><div class="act" style="margin-top:12px"><button type="button" class="x" id="cc">Cancelar</button></div></dialog>
 <dialog id="dv" aria-labelledby="wT"><h2 id="wT"></h2><div id="vw"></div><div class="act"><button type="button" class="main" id="ve">Enviar</button><button type="button" class="x" id="vx">Apagar comprovante</button><button type="button" class="x" id="vf">Fechar</button></div></dialog>
 <dialog id="da" aria-labelledby="aT"><img src="logo-192.png" alt=""><h2 id="aT" style="margin:0">CasalUp</h2><p id="ae"></p><div id="qm"></div><button type="button" class="li" id="av">Avisos de vencimento</button><button type="button" class="li" id="troca">Trocar a senha</button><button type="button" class="li" id="pede" hidden>Voltar a pedir a senha neste celular</button><button type="button" class="li" id="sair">Sair da conta</button><button type="button" class="li" id="af">Fechar</button></dialog>
 <dialog id="dl" aria-labelledby="lT"><h2 id="lT">Avisos de vencimento</h2><p>O aviso vai para a sua agenda do Google, todo mês, às 19h, na véspera. Toque no dia e depois em Salvar na agenda.</p><div id="ll"></div><div class="act"><button type="button" class="x" id="lf">Fechar</button></div></dialog>
-<input type="file" id="pf" accept="image/*" hidden aria-label="Print do comprovante">
-<dialog id="dp" aria-labelledby="pT"><h2 id="pT"></h2><p class="n" id="pV"></p><p id="pX"></p><div class="act"><button type="button" class="main" id="pS"></button><button type="button" class="seg2" id="pP">Paguei e tenho o print</button><button type="button" class="x" id="pN">Cancelar</button></div></dialog>
+<input type="file" id="pf" accept="image/*" multiple hidden aria-label="Print do comprovante">
+<dialog id="dp" aria-labelledby="pT"><h2 id="pT"></h2><p class="n" id="pV"></p><p id="pX"></p><div class="act"><button type="button" class="main" id="pS"></button><button type="button" class="seg2" id="pP">Paguei e tenho prints</button><button type="button" class="x" id="pN">Cancelar</button></div></dialog>
 <dialog id="di" aria-labelledby="iT"><form id="fi">
 <h2 id="iT"></h2><label>Tudo que entra: salário, comissão, extras<input id="iv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>
 <div class="act"><button class="main">Salvar</button><button type="button" class="x" id="ican">Cancelar</button></div>
@@ -186,7 +187,7 @@ function when(r){const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.ge
 const late=r=>!r.paid&&when(r)[0]==='A';
 
 function row(r){const p=r.b.type==='parcela'?' · parcela '+(diff(view,r.b.start)+1)+' de '+r.b.n:ultima(r.b)?' · acaba neste mês':'';
- return`<div class="row ${r.paid?'on':late(r)?'late':''}"><button class="ck" data-pay="${esc(r.id)}" aria-label="${r.paid?'Desmarcar':'Marcar como paga'}: ${esc(r.b.name)}"><i><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 9l4 4 8-9"/></svg></i></button><button class="ed" data-ed="${esc(r.id)}"><span><b>${esc(r.b.name)}</b><small class="d">${r.paid?'pg '+esc(String(r.paid).slice(8)*1+'/'+String(r.paid).slice(5,7))+(r.b.m[view].por?' · '+esc(r.b.m[view].por):''):when(r)}${esc(p)}${r.b.via?' · '+esc(r.b.via):''}${r.b.m?.[view]?.comps?.length?' · comprovante':''}</small>${r.b.nota?`<small style="display:block">${esc(r.b.nota)}</small>`:''}</span><span class="v"><b>${r.v?brl(r.v):'Pôr valor'}</b>${r.part?`<small>falta ${brl(Math.max(0,r.v-r.part))}</small>`:r.e&&r.v&&!r.paid?'<small>estimado</small>':''}</span></button></div>`}
+ return`<div class="row ${r.paid?'on':late(r)?'late':''}"><button class="ck" data-pay="${esc(r.id)}" aria-label="${r.paid?'Desmarcar':'Marcar como paga'}: ${esc(r.b.name)}"><i><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 9l4 4 8-9"/></svg></i></button><button class="ed" data-ed="${esc(r.id)}"><span><b>${esc(r.b.name)}</b><small class="d">${r.paid?'pg '+esc(String(r.paid).slice(8)*1+'/'+String(r.paid).slice(5,7))+(r.b.m[view].por?' · '+esc(r.b.m[view].por):''):when(r)}${esc(p)}${r.b.via?' · '+esc(r.b.via):''}${(n=>n?' · '+(n>1?n+' comprovantes':'comprovante'):'')(r.b.m?.[view]?.comps?.length)}</small>${r.b.nota?`<small style="display:block">${esc(r.b.nota)}</small>`:''}</span><span class="v"><b>${r.v?brl(r.v):'Pôr valor'}</b>${r.part?`<small>falta ${brl(Math.max(0,r.v-r.part))}</small>`:r.e&&r.v&&!r.paid?'<small>estimado</small>':''}</span></button></div>`}
 // Cor do mês: vermelho sem nada pago, passa por laranja e amarelo, e só fica verde com tudo pago
 const TONS=[[255,107,94],[255,154,74],[255,216,74],[196,222,84],[79,207,122]];
 function cor(p){const x=Math.max(0,Math.min(1,p))*(TONS.length-1),i=Math.min(TONS.length-2,Math.floor(x));return`rgb(${TONS[i].map((c,n)=>Math.round(c+(TONS[i+1][n]-c)*(x-i))).join()})`}
@@ -236,7 +237,7 @@ function resumo(R,T){
  ${L.length?`<div class="card"><h3>Para onde vai o dinheiro</h3>${L.map(([n,v])=>`<div class="pq"><div><span>${esc(n)}</span><span>${brl(v)} · ${v/T<.01?'menos de 1':Math.round(v/T*100)}%</span></div><i style="width:${v/m1*100}%"></i></div>`).join('')}</div>`:''}`}
 function recibos(){const G={};for(const[id,b]of Object.entries(S))if(b.k==='bill')for(const[k,o]of Object.entries(b.m||{}))o.comps?.forEach((c,n)=>(G[k]??=[]).push({id,b,o,c,n}));
  const K=Object.keys(G).sort().reverse(),dt=d=>d?'pg '+d.slice(8)*1+'/'+d.slice(5,7):'Ainda não paga';
- $('rec').innerHTML='<button type="button" class="seg2" data-pr>Adicionar print</button>'+(K.length?K.map(k=>`<h2>${cap(nome(k))} de ${k.slice(0,4)}</h2><div class="card">${G[k].map(x=>`<button type="button" data-rc="${esc(x.id)}" data-k="${k}" data-i="${esc(x.c.i)}"><span><b>${esc(x.b.name)}${x.o.comps.length>1?' '+(x.n+1):''}</b><small>${esc(dt(x.o.paid)+(x.o.paid&&x.o.por?' · '+x.o.por:''))}</small></span><b>${brl(val(x.b,k).v)}</b></button>`).join('')}</div>`).join(''):'<h2>Recibos</h2><div class="card vz"><b>Nenhum comprovante ainda</b><small>Tire um print do pagamento e toque em Adicionar print, ou use o Compartilhar do banco e escolha o CasalUp.</small></div>')}
+ $('rec').innerHTML='<button type="button" class="seg2" data-pr>Adicionar prints</button>'+(K.length?K.map(k=>`<h2>${cap(nome(k))} de ${k.slice(0,4)}</h2><div class="card">${G[k].map(x=>`<button type="button" data-rc="${esc(x.id)}" data-k="${k}" data-i="${esc(x.c.i)}"><span><b>${esc(x.b.name)}${x.o.comps.length>1?' '+(x.n+1):''}</b><small>${esc(dt(x.o.paid)+(x.o.paid&&x.o.por?' · '+x.o.por:''))}</small></span><b>${brl(val(x.b,k).v)}</b></button>`).join('')}</div>`).join(''):'<h2>Recibos</h2><div class="card vz"><b>Nenhum comprovante ainda</b><small>Tire um print do pagamento e toque em Adicionar prints, ou use o Compartilhar do banco e escolha o CasalUp.</small></div>')}
 const renda=k=>{const m=S.renda?.m||{};if(m[k])return{v:m[k].v,e:false};const h=hist(m,k);return h.length?{v:Math.round(h.reduce((a,c)=>a+c,0)/h.length*100)/100,e:h.length>1}:{v:0}};
 function chips(){$('chips').innerHTML=BASE.map(([n],i)=>`<button data-c="${i}" aria-pressed="${pick.has(i)}">${n}</button>`).join('');$('go').hidden=!pick.size;$('go').textContent=`Montar ${nome(view)} com ${pick.size} ${pick.size>1?'contas':'conta'}`}
 
@@ -257,10 +258,14 @@ $('pS').onclick=()=>{const id=pid;$('dp').close();if(S[id])troca_(id)};$('pN').o
 // Print da galeria: com conta escolhida, guarda nela; vindo da aba Recibos, usa a mesma tela do Compartilhar para escolher a conta
 let alvo=null;
 $('pP').onclick=()=>{alvo={id:pid,k:view};$('pf').click()};
-$('pf').onchange=async()=>{const f=$('pf').files[0],a=alvo;$('pf').value='';if(!f)return;$('dp').close();
- if(!a){try{const h=await caches.open('recebido');await h.put('arquivo',new Response(f,{headers:{'content-type':f.type||'application/octet-stream','x-nome':encodeURIComponent(f.name||'')}}));recebe()}catch{toast('Não consegui abrir o print. Tente de novo.')}return}
- if(!S[a.id])return;toast('Guardando o print…');
- try{const p=await prepara(f);if(!S[a.id])return;const{i,was}=guarda(a.id,a.k,p,true);toast(S[a.id].name+' paga, com print',()=>{put(a.id,was);db.doc(base+'/'+i).delete().catch(()=>{})})}catch(e){toast(e.message)}};
+// Vários de uma vez: os que não abrem são contados, os outros seguem
+async function preparaT(fs){const ok=[];let er='';for(const f of fs)try{ok.push(await prepara(f))}catch(e){er=e.message}const x=fs.length-ok.length;if(!ok.length)throw Error(er);return{ok,x:x?(x>1?x+' arquivos não abriram.':'1 arquivo não abriu.'):''}}
+function guardaT(id,k,ps,pagar){let was;const I=ps.map((p,n)=>{const g=guarda(id,k,p,pagar);if(!n)was=g.was;return g.i});return()=>{put(id,was);I.forEach(i=>db.doc(base+'/'+i).delete().catch(()=>{}))}}
+const qts=n=>n>1?n+' comprovantes':'comprovante';
+$('pf').onchange=async()=>{const f=[...$('pf').files],a=alvo;$('pf').value='';if(!f.length)return;$('dp').close();
+ if(!a){try{await caches.delete('recebido');const h=await caches.open('recebido');for(const[n,x]of f.entries())await h.put('arquivo'+n,new Response(x,{headers:{'content-type':x.type||'application/octet-stream','x-nome':encodeURIComponent(x.name||'')}}));recebe()}catch{toast('Não consegui abrir o print. Tente de novo.')}return}
+ if(!S[a.id])return;toast('Guardando…');
+ try{const{ok,x}=await preparaT(f);if(!S[a.id])return;const volta=guardaT(a.id,a.k,ok,true);toast(S[a.id].name+' paga, com '+qts(ok.length)+(x?'. '+x:''),volta)}catch(e){toast(e.message)}};
 function troca_(id){const b=clone(S[id]);b.m??={};const o=b.m[view]||{};
   if(o.paid){delete o.paid;delete o.por;if(o.a){delete o.v;delete o.a}if(Object.keys(o).length)b.m[view]=o;else delete b.m[view]}
   else{paga(b,view,o);b.m[view]=o}
@@ -340,10 +345,10 @@ function guarda(id,k,p,pagar){ // guarda o arquivo e liga na conta do mês k
  db.doc(base+'/'+i).set({k:'comp',t:p.t,d:p.d,conta:id,mes:k}).catch(()=>{solta(id,k,i);toast('O comprovante não foi salvo. Tente de novo.')});
  return{i,was:put(id,b)}}
 function solta(id,k,i){if(!S[id])return;const b=clone(S[id]),o=b.m?.[k];if(!o?.comps)return;o.comps=o.comps.filter(c=>c.i!==i);if(!o.comps.length)delete o.comps;if(!Object.keys(o).length)delete b.m[k];return put(id,b)}
-function comps(){const l=cur&&S[cur]?.m?.[view]?.comps||[];$('comp').hidden=!cur;$('cv').innerHTML=l.map((c,n)=>`<button type="button" data-v="${n}">Ver comprovante${l.length>1?' '+(n+1):''}</button>`).join('');$('ca').textContent=l.length?'Anexar outro print':'Anexar print'}
+function comps(){const l=cur&&S[cur]?.m?.[view]?.comps||[];$('comp').hidden=!cur;$('cv').innerHTML=l.map((c,n)=>`<button type="button" data-v="${n}">Ver comprovante${l.length>1?' '+(n+1):''}</button>`).join('');$('ca').textContent=l.length?'Anexar mais prints':'Anexar prints'}
 $('ca').onclick=()=>{$('cf').accept='image/*';$('cf').click()};$('cp').onclick=()=>{$('cf').accept='application/pdf';$('cf').click()};
-$('cf').onchange=async()=>{const f=$('cf').files[0],id=cur,k=view;$('cf').value='';if(!f||!S[id])return;$('ca').textContent='Guardando…';$('er').hidden=true;
- try{const p=await prepara(f);guarda(id,k,p,!S[id].m?.[k]?.part)}catch(e){$('er').textContent=e.message;$('er').hidden=false}comps()};
+$('cf').onchange=async()=>{const f=[...$('cf').files],id=cur,k=view;$('cf').value='';if(!f.length||!S[id])return;$('ca').textContent='Guardando…';$('er').hidden=true;
+ try{const{ok,x}=await preparaT(f);guardaT(id,k,ok,!S[id].m?.[k]?.part);if(x){$('er').textContent=x;$('er').hidden=false}}catch(e){$('er').textContent=e.message;$('er').hidden=false}comps()};
 
 // Ver e enviar
 const lerPdf=async d=>{const L=await import('./pdf/pdf.min.mjs');L.GlobalWorkerOptions.workerSrc='pdf/pdf.worker.min.mjs';return L.getDocument({data:Uint8Array.from(atob(d),c=>c.charCodeAt(0)),isEvalSupported:false}).promise};
@@ -367,18 +372,18 @@ let chegou=null;
 async function recebe(){try{
  const q=new URLSearchParams(location.search).get('recebido');if(q)history.replaceState(null,'','./');
  if(q==='vazio')return toast('Não veio arquivo. No banco, compartilhe como imagem ou PDF.');
- const h=await caches.open('recebido'),x=await h.match('arquivo');if(!x)return;
- let p;try{p=await prepara(new File([await x.blob()],decodeURIComponent(x.headers.get('x-nome')||''),{type:x.headers.get('content-type')}))}catch(e){await h.delete('arquivo');return toast(e.message)}
- let t='';if(p.t==='application/pdf')try{const d=await lerPdf(p.d);for(let j=1;j<=Math.min(d.numPages,2);j++)t+=' '+(await(await d.getPage(j)).getTextContent()).items.map(i=>i.str).join(' ')}catch{}
+ const h=await caches.open('recebido'),A=(await Promise.all((await h.keys()).map(k=>h.match(k)))).filter(Boolean);if(!A.length)return;
+ let P,av;try{const F=[];for(const x of A)F.push(new File([await x.blob()],decodeURIComponent(x.headers.get('x-nome')||''),{type:x.headers.get('content-type')}));const z=await preparaT(F);P=z.ok;av=z.x}catch(e){await caches.delete('recebido');return toast(e.message)}
+ let t='';for(const p of P)if(p.t==='application/pdf')try{const d=await lerPdf(p.d);for(let j=1;j<=Math.min(d.numPages,2);j++)t+=' '+(await(await d.getPage(j)).getTextContent()).items.map(i=>i.str).join(' ')}catch{}
  if(modo||!ready)return;
  const lim=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),vs=(t.match(/\d[\d.]*,\d{2}/g)||[]).map(num);t=lim(t);
  const ant=add(view,-1),L=[...bills(view).map(r=>({...r,k:view})),...bills(ant).filter(r=>!r.paid).map(r=>({...r,k:ant}))].map(r=>({...r,s:(r.v&&vs.includes(r.v)?2:0)+(r.b.name.length>2&&t.includes(lim(r.b.name))?2:0)-(r.paid?1:0)})).sort((a,b)=>b.s-a.s);
  if(!L.length)return toast('Adicione a conta primeiro e compartilhe de novo.');
- chegou=p;$('cl').innerHTML=L.map(r=>`<button type="button" data-g="${esc(r.id)}" data-m="${r.k}"><span><b>${esc(r.b.name)}</b><small>${r.s>1?'Combina com o comprovante':r.paid?'Já paga':r.k===view?when(r):'Ficou de '+nome(r.k)}</small></span><span class="v">${r.v?brl(r.v):''}</span></button>`).join('');
+ chegou=P;$('cT').textContent=P.length>1?`De qual conta são os ${P.length} comprovantes?`:'De qual conta é o comprovante?';$('cq').textContent=(av?av+' ':'')+'Toque na conta. Ela já fica como paga.';$('cl').innerHTML=L.map(r=>`<button type="button" data-g="${esc(r.id)}" data-m="${r.k}"><span><b>${esc(r.b.name)}</b><small>${r.s>1?'Combina com o comprovante':r.paid?'Já paga':r.k===view?when(r):'Ficou de '+nome(r.k)}</small></span><span class="v">${r.v?brl(r.v):''}</span></button>`).join('');
  if(!$('dc').open)$('dc').showModal()}catch{}}
-const limpa=()=>{chegou=null;caches.open('recebido').then(h=>h.delete('arquivo'))};
-$('cl').onclick=e=>{const t=e.target.closest('[data-g]');if(!t||!chegou)return;const{g:id,m:k}=t.dataset,{i,was}=guarda(id,k,chegou,true);limpa();$('dc').close();
- toast(S[id].name+' paga, com comprovante',()=>{put(id,was);db.doc(base+'/'+i).delete().catch(()=>{})})};
+const limpa=()=>{chegou=null;caches.delete('recebido')};
+$('cl').onclick=e=>{const t=e.target.closest('[data-g]');if(!t||!chegou)return;const{g:id,m:k}=t.dataset,n=chegou.length,volta=guardaT(id,k,chegou,true);limpa();$('dc').close();
+ toast(S[id].name+' paga, com '+qts(n),volta)};
 $('cc').onclick=()=>{limpa();$('dc').close();toast('Comprovante não foi guardado')};
 
 draw();
