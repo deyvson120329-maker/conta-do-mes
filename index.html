@@ -43,8 +43,10 @@ button{cursor:pointer;background:none;border:0;padding:0;min-height:44px;text-al
 .top .lab{margin-top:6px;font-weight:700}
 .big{font-size:clamp(40px,12vw,56px);font-weight:800;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 #ins{padding:18px;margin-top:14px;text-align:center}#ins b{font-size:18px;font-weight:800}#ins p{color:var(--soft);margin:4px 0 14px}#ins a{display:block;text-decoration:none;cursor:pointer}#ins button{width:100%;text-align:center;font-weight:700;color:var(--soft)}
-#esc{display:flex;align-items:flex-end;gap:5px;height:84px;margin:4px 0 10px}#esc i{flex:1;border-radius:5px 5px 0 0;background:color-mix(in srgb,var(--ink) 11%,transparent);transition:background .5s;position:relative}#esc i.c{background:var(--mes)}
-#esc svg{position:absolute;right:50%;bottom:calc(100% + 5px);transform:translateX(50%);width:24px;height:22px;fill:color-mix(in srgb,var(--ink) 18%,transparent)}#esc.ok svg{fill:var(--mes);animation:bate .5s ease-out}@keyframes bate{40%{transform:translateX(50%) scale(1.5)}}
+#esc{display:flex;align-items:flex-end;gap:5px;height:134px;margin:0 0 12px;padding-left:66px;position:relative;cursor:pointer}#esc[hidden]{display:none}#esc i{flex:1;border-radius:5px 5px 0 0;background:color-mix(in srgb,var(--ink) 11%,transparent);transition:background .35s;position:relative}#esc i.c{background:var(--mes)}
+#esc i svg{position:absolute;right:50%;bottom:calc(100% + 42px);transform:translateX(50%);width:24px;height:22px;fill:color-mix(in srgb,var(--ink) 18%,transparent)}#esc.ok i svg{fill:var(--mes);animation:bate .6s ease-out 2}#cas{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;color:light-dark(#101418,#ffd84a)}
+#cena{position:fixed;inset:0;z-index:8;background:#101418;color:#fff;text-align:center;animation:surge .22s ease-out;overflow:hidden;cursor:pointer}#cena canvas{width:100%;height:100%;display:block}#cena.sai{opacity:0;transition:opacity .25s}@keyframes surge{from{opacity:0}}
+#cena .tx{position:absolute;inset:calc(9vh + env(safe-area-inset-top,0px)) 20px auto}#cena b{display:block;font-size:clamp(30px,9.5vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere;color:#ffd84a;opacity:0;transform:scale(.6)}#cena.v b{opacity:1;transform:none;transition:transform .45s cubic-bezier(.2,1.7,.4,1),opacity .15s}#cena .tx{text-shadow:0 0 10px #101418,0 0 4px #101418,0 1px 2px #101418}#cena span{white-space:pre-line;line-height:1.4;display:block;font-size:18px;font-weight:700;margin-top:10px;font-variant-numeric:tabular-nums}#cena small{position:absolute;inset:auto 0 calc(18px + env(safe-area-inset-bottom,0px));font-size:14px;color:#ffffff99}@keyframes bate{40%{transform:translateX(50%) scale(1.5)}}
 .inc{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:14px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
 .inc b{font-weight:800;font-size:20px;white-space:nowrap}
 </style>
@@ -109,7 +111,7 @@ dialog[open]{animation:sobe .24s ease-out}@keyframes sobe{from{transform:transla
 details{margin-bottom:14px}summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}summary::after{content:'';width:9px;height:9px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 0 0 10px}details[open] summary::after{transform:rotate(-135deg);margin-top:5px}
 #da{text-align:center}#da img{margin:0 auto 12px}#da p{color:var(--soft);margin-bottom:14px;overflow-wrap:anywhere}#da .li{border-top:1px solid var(--line);min-height:56px;width:100%;font-weight:700;text-align:center}
 input{width:100%;min-height:52px;border:2px solid var(--line);border-radius:12px;background:var(--bg);padding:8px 14px;font-size:17px}
-#toast{position:fixed;left:16px;right:16px;bottom:calc(112px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 16px;display:flex;justify-content:space-between;align-items:center;min-height:52px;gap:12px}#toast button{color:light-dark(#ffd84a,#101418);font-weight:800;text-decoration:underline}
+#toast{z-index:8;position:fixed;left:16px;right:16px;bottom:calc(112px + env(safe-area-inset-bottom,0px));max-width:480px;margin:auto;background:var(--ink);color:var(--bg);border-radius:12px;padding:4px 16px;display:flex;justify-content:space-between;align-items:center;min-height:52px;gap:12px}#toast button{color:light-dark(#ffd84a,#101418);font-weight:800;text-decoration:underline}
 dialog{border:0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));width:100%;max-width:560px;margin:auto auto 0;border-radius:20px 20px 0 0;background:var(--bg);color:var(--ink);max-height:92%;overflow:auto}
 dialog::backdrop{background:#0009}@media(min-width:700px){dialog{margin:auto;border-radius:20px}}
 dialog h2{font-size:22px;color:var(--ink);margin:0 0 14px;font-weight:800}
@@ -157,7 +159,7 @@ body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 </form></dialog>
 <dialog id="dc" aria-labelledby="cT"><h2 id="cT">De qual conta é o comprovante?</h2><p id="cq"></p><label id="cu"><input type="checkbox" id="cz">Paguei só uma parte</label><div id="cl"></div><div class="act" style="margin-top:12px"><button type="button" class="x" id="cc">Cancelar</button></div></dialog>
 <dialog id="dv" aria-labelledby="wT"><h2 id="wT"></h2><p id="wV"></p><div id="vn" hidden></div><div id="vw"></div><div class="act"><button type="button" class="main" id="ve">Enviar</button><button type="button" class="x" id="vx">Apagar comprovante</button><button type="button" class="x" id="vf">Fechar</button></div></dialog>
-<dialog id="da" aria-labelledby="aT"><img src="logo-192.png" alt=""><h2 id="aT" style="margin:0">CasalUp</h2><p id="ae"></p><div id="qm"></div><button type="button" class="li" id="av">Avisos de vencimento</button><button type="button" class="li" id="troca">Trocar a senha</button><button type="button" class="li" id="pede" hidden>Voltar a pedir a senha neste celular</button><button type="button" class="li" id="sair">Sair da conta</button><button type="button" class="li" id="af">Fechar</button></dialog>
+<dialog id="da" aria-labelledby="aT"><img src="logo-192.png" alt=""><h2 id="aT" style="margin:0">CasalUp</h2><p id="ae"></p><div id="qm"></div><button type="button" class="li" id="av">Avisos de vencimento</button><button type="button" class="li" id="ani"></button><button type="button" class="li" id="troca">Trocar a senha</button><button type="button" class="li" id="pede" hidden>Voltar a pedir a senha neste celular</button><button type="button" class="li" id="sair">Sair da conta</button><button type="button" class="li" id="af">Fechar</button></dialog>
 <dialog id="dl" aria-labelledby="lT"><h2 id="lT">Avisos de vencimento</h2><p>O aviso vai para a sua agenda do Google, todo mês, às 19h, na véspera. Toque no dia e depois em Salvar na agenda.</p><div id="ll"></div><div class="act"><button type="button" class="x" id="lf">Fechar</button></div></dialog>
 <input type="file" id="pf" accept="image/*" multiple hidden aria-label="Print do comprovante">
 <dialog id="dp" aria-labelledby="pT"><h2 id="pT"></h2><p class="n" id="pV"></p><p id="pX"></p><div class="act"><button type="button" class="main" id="pS"></button><button type="button" class="seg2" id="pP">Paguei e tenho prints</button><button type="button" class="seg2" id="pQ">Paguei só uma parte</button><button type="button" class="x" id="pN">Cancelar</button></div></dialog>
@@ -171,6 +173,7 @@ body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 <div class="act"><button class="main">Salvar</button><button type="button" class="x" id="ican">Cancelar</button></div>
 </form></dialog>
 
+<script src="casal.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),MS='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
@@ -203,10 +206,29 @@ const TONS=[[255,107,94],[255,154,74],[255,216,74],[196,222,84],[79,207,122]];
 function cor(p){const x=Math.max(0,Math.min(1,p))*(TONS.length-1),i=Math.min(TONS.length-2,Math.floor(x));return`rgb(${TONS[i].map((c,n)=>Math.round(c+(TONS[i+1][n]-c)*(x-i))).join()})`}
 const escuro=matchMedia('(prefers-color-scheme:dark)');
 function pinta(p){const c=p==null?'rgb(201,208,213)':cor(p),f=escuro.matches?[16,20,24]:[255,255,255];document.documentElement.style.setProperty('--mes',c);document.querySelector('meta[name=theme-color]').content=`rgb(${c.match(/\d+/g).map((v,n)=>Math.round(v*.42+f[n]*.58)).join()})`}
-// Escada do logo: um degrau por conta (até 12), com o coração no topo
-function escada(n,p){const q=Math.min(n,12),c=n?(p===n?q:Math.min(q-1,Math.floor(p/n*q))):0,e=$('esc');e.hidden=!n;e.className=n&&p===n?'ok':'';
- if(e.children.length!==q)e.innerHTML=Array.from({length:q},(_,x)=>`<i style="height:${q>1?10+46*x/(q-1):56}px">${x===q-1?'<svg viewBox="0 0 24 22"><path d="M12 21C5 15.5 1 11.6 1 7a6 6 0 0 1 11-3.3A6 6 0 0 1 23 7c0 4.6-4 8.5-11 14z"/></svg>':''}</i>`).join('');
- [...e.children].forEach((x,k)=>x.classList.toggle('c',k<c))}
+// Escada do logo: um degrau por conta (até 12), com o coração no topo. O casal (casal.js) sobe um degrau a cada conta paga
+const E={q:0,c:0,em:null,p:0,falta:0,chave:'',onde:'',pagou:null,raf:0,entrou:false};
+function escada(n,p,falta=0,total=0){const q=Math.min(n,12),e=$('esc');E.q=q;E.n=n;E.c=n?(p===n?q:Math.min(q-1,Math.floor(p/n*q))):0;E.tudo=n>0&&p===n;E.chave=view+'/'+q;E.novo={p,falta,total};e.hidden=!n;
+ if(e.dataset.q!==''+q){e.dataset.q=q;e.innerHTML=Array.from({length:q},(_,x)=>`<i style="height:${q>1?9+53*x/(q-1):62}px">${x===q-1?'<svg viewBox="0 0 24 22"><path d="M12 21C5 15.5 1 11.6 1 7a6 6 0 0 1 11-3.3A6 6 0 0 1 23 7c0 4.6-4 8.5-11 14z"/></svg>':''}</i>`).join('')+'<canvas id="cas"></canvas>'}
+ requestAnimationFrame(anda)}
+const degraus=()=>[...$('esc').querySelectorAll('i')];
+const lugar=c=>{const d=degraus()[c-1];return d?d.offsetLeft+d.offsetWidth/2:53};
+function piso(){const D=degraus().map(d=>[d.offsetLeft-3,d.offsetHeight]),H=$('esc').clientHeight;return x=>{let h=0;for(const[l,a]of D)if(x>=l)h=a;return H-h}}
+const calmo=matchMedia('(prefers-reduced-motion:reduce)'),semCena=()=>{try{return localStorage.semcena==='1'}catch{return false}};
+const acende=c=>{degraus().forEach((d,k)=>d.classList.toggle('c',k<c));$('esc').classList.toggle('ok',E.tudo&&c===E.q)};
+function para(){cancelAnimationFrame(E.raf);E.raf=0;E.em=E.c;const L=lugar(E.c);Casal.mini($('cas'),L,L,piso(),9,0,!E.c,!E.c);acende(E.c)}
+function anda(){const e=$('esc');if(!E.q||modo||!window.Casal||!e.offsetWidth||document.querySelector('dialog[open]')||$('cena'))return;const N=E.novo;
+ if(E.onde!==E.chave){const f=!E.entrou;E.onde=E.chave;E.entrou=true;E.p=N.p;E.falta=N.falta;E.pagou=null;cancelAnimationFrame(E.raf);E.raf=0;E.em=f&&!calmo.matches?Math.max(0,E.c-2):E.c;if(E.em===E.c)return para()}
+ const g=E.pagou,p0=E.p,de=E.falta;E.p=N.p;E.falta=N.falta;E.pagou=null;
+ if(g===view&&N.p>p0){scrollTo({top:0});if(!calmo.matches&&!semCena()){clearTimeout(tt);cancelAnimationFrame(E.raf);E.raf=0;const M=cap(nome(view)),sg=seguidos();
+  Casal.cena({p:N.p,n:E.n,titulo:E.nomeP+' paga',de,para:N.falta,brl,tom:cor(E.tudo?1:Math.min(.88,N.total?1-N.falta/N.total:N.p/E.n)),fimT:M+' fechado!',fimS:brl(N.total)+' pagos'+(sg?'\n'+segT(sg):'')}).then(()=>{tt=setTimeout(()=>$('toast').hidden=true,6000);E.em=E.c;para();if(E.tudo)pula(2);anda()});return}}
+ if(E.raf)return;if(E.em===E.c||calmo.matches)return para();
+ const d=E.c>E.em?1:-1,m=Math.abs(E.c-E.em),a=E.em,b=m>4?a+d*Math.ceil(m/4):a+d,A=lugar(a),B=lugar(b),G=piso(),t0=performance.now();acende(d>0?a:b);
+ const f=n=>{const t=(n-t0)/1000;if(t>=1.1){E.raf=0;E.em=b;if(!$('esc').offsetWidth)return;return E.em===E.c?para():anda()}if($('cas')?.clientWidth)Casal.mini($('cas'),A,B,G,t,0,!a,!b);if(d>0&&t>.56)acende(b);E.raf=requestAnimationFrame(f)};E.raf=requestAnimationFrame(f)}
+// Pulinho dos dois: ao fechar o mês ou ao tocar na escada
+function pula(n){if(E.raf||calmo.matches||!E.em)return;const t0=performance.now(),L=lugar(E.em),G=piso(),f=t=>{const u=(t-t0)/430;if(u>=n){E.raf=0;return para()}Casal.mini($('cas'),L,L,G,9,Math.abs(Math.sin(u*Math.PI)));E.raf=requestAnimationFrame(f)};E.raf=requestAnimationFrame(f)}
+$('esc').onclick=()=>pula(1);document.addEventListener('close',()=>requestAnimationFrame(anda),true);
+addEventListener('resize',()=>{if(E.q&&!E.raf&&E.em!=null&&$('esc').offsetWidth)para()});escuro.addEventListener?.('change',()=>{draw()});
 // Meses seguidos com tudo pago em dia. Há 3 dias de folga para fim de semana ou para quem esquece de marcar
 const emDia=k=>{const R=bills(k);return R.length>0&&R.every(r=>{if(!r.paid)return false;const[y,m,d]=r.paid.split('-').map(Number);return new Date(y,m-1,d)-r.dt<=3.1*864e5})};
 function seguidos(){const F=Object.values(S).filter(b=>b.k==='bill').map(b=>b.from).sort()[0];if(!F)return 0;
@@ -219,7 +241,7 @@ function draw(){
  if(!ready)return;
  const R=bills(view),un=R.filter(r=>!r.paid),pg=R.filter(r=>r.paid),sum=a=>a.reduce((s,r)=>s+r.v,0),T=sum(R),P=sum(pg)+un.reduce((s,r)=>s+Math.min(r.part,r.v),0),any=Object.values(S).some(b=>b.k==='bill');
  $('lab').textContent=R.length&&!un.length?'Tudo pago':'Falta pagar';$('falta').textContent=brl(T-P);
- escada(R.length,pg.length);
+ escada(R.length,pg.length,T-P,T);
  pinta(!R.length?null:!un.length?1:Math.min(.88,T?P/T:pg.length/R.length));
  $('pago').textContent=R.length&&!un.length?`Mês fechado · ${brl(T)}`:R.length?`${pg.length} de ${R.length} pagas · total ${brl(T)}`:'Nenhuma conta neste mês';
  const sg=seguidos();$('seg0').hidden=!sg;$('seg0').lastElementChild.textContent=segT(sg);
@@ -260,7 +282,7 @@ function put(id,o){ // o=null apaga
  busy[id]=t;return was}
 function toast(m,undo){clearTimeout(tt);const t=$('toast');t.hidden=false;t.firstElementChild.textContent=m;const b=t.lastElementChild;b.hidden=!undo;b.onclick=()=>{undo();t.hidden=true};tt=setTimeout(()=>t.hidden=true,6000)}
 
-const paga=(b,k,o)=>{const x=val(b,k),n=new Date();if(o.v==null){o.v=x.v;o.a=1}o.paid=key(n)+'-'+pad(n.getDate());if(eu)o.por=eu.nome;const f=o.pgs?.length?resta({v:o.v,part:o.part||0}):0;if(f>0)o.pgs.push({v:f,d:o.paid,por:o.por||'',f:1})};
+const paga=(b,k,o)=>{E.pagou=k;E.nomeP=b.name;const x=val(b,k),n=new Date();if(o.v==null){o.v=x.v;o.a=1}o.paid=key(n)+'-'+pad(n.getDate());if(eu)o.por=eu.nome;const f=o.pgs?.length?resta({v:o.v,part:o.part||0}):0;if(f>0)o.pgs.push({v:f,d:o.paid,por:o.por||'',f:1})};
 // Tocar na bolinha só pergunta; a conta muda depois da confirmação
 let pid=null,pmes='';
 function confirma(id,k=view){const b=S[id],o=b.m?.[k],pg=o?.paid,v=val(b,k).v,pt=!pg&&o?.part||0;pid=id;pmes=k;
@@ -363,7 +385,8 @@ function avisos(){const G={},m=bills(view).length?view:casaM||view;bills(m).forE
 $('av').onclick=()=>{$('da').close();avisos();$('dl').showModal()};$('lf').onclick=()=>$('dl').close();
 $('ll').onclick=e=>{const t=e.target.closest('[data-av]');if(!t)return;try{localStorage.avisos=JSON.stringify([...new Set([...feitos(),+t.dataset.av])])}catch{}setTimeout(avisos,300)};
 $('eu').onclick=()=>$('ta').click();
-$('ta').onclick=()=>{quem();$('pede').hidden=!lembra();$('da').showModal()};$('pede').onclick=()=>{lembra('');$('pc').checked=false;$('da').close();toast('A senha volta a ser pedida neste celular')};$('af').onclick=()=>$('da').close();
+const tAni=()=>$('ani').textContent=semCena()?'Ligar a animação ao pagar':'Desligar a animação ao pagar';$('ani').onclick=()=>{try{semCena()?localStorage.removeItem('semcena'):localStorage.semcena='1'}catch{}tAni()};
+$('ta').onclick=()=>{tAni();quem();$('pede').hidden=!lembra();$('da').showModal()};$('pede').onclick=()=>{lembra('');$('pc').checked=false;$('da').close();toast('A senha volta a ser pedida neste celular')};$('af').onclick=()=>$('da').close();
 
 // Comprovantes: cada arquivo é um documento próprio (k:'comp'), baixado só quando alguém abre. O Firestore aceita até 1 MB por documento.
 const LIM=720000,b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});
@@ -437,11 +460,11 @@ let modo='',dig='',novo='',aberto=false,saiu=0,erros=0,ate=0;
 const emb=async(p,sal)=>[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:200000,salt:new TextEncoder().encode(sal)},await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),256))].map(b=>b.toString(16).padStart(2,'0')).join('');
 $('pk').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'x'].map(n=>n===''?'<button type="button" class="t" data-k="v" hidden>Voltar</button><span></span>':n==='x'?'<button type="button" class="t" data-k="x">Apagar</button>':`<button type="button" data-k="${n}">${n}</button>`).join('');
 const vol=$('pk').querySelector('[data-k=v]'),pts=()=>[...$('pd').children].forEach((i,n)=>i.classList.toggle('c',n<dig.length));
-function trancar(m,msg=''){modo=m;dig='';pts();$('pt').textContent={abre:'Digite a senha',cria:'Crie uma senha de 4 números',repete:'Digite de novo para confirmar'}[m];$('pm').textContent=msg;$('pl').hidden=m==='cria';
+function trancar(m,msg=''){window.Casal?.fecha();modo=m;dig='';pts();$('pt').textContent={abre:'Digite a senha',cria:'Crie uma senha de 4 números',repete:'Digite de novo para confirmar'}[m];$('pm').textContent=msg;$('pl').hidden=m==='cria';
  vol.hidden=!(aberto&&m!=='abre');vol.nextElementSibling.hidden=!vol.hidden;for(const d of['dlg','di','dc','dv','da','dl','dp','dq'])$(d).close();$('pin').hidden=false;document.body.classList.add('tr')}
 // "Não pedir mais neste celular": guarda só o código da senha atual. Trocar a senha faz todos os celulares pedirem de novo
 const lembra=v=>{try{if(v===undefined)return!!S.senha&&localStorage.lembra===S.senha.s;v?localStorage.lembra=v:localStorage.removeItem('lembra')}catch{return false}};
-function destrancar(){aberto=true;modo='';dig=novo='';$('pin').hidden=true;document.body.classList.remove('tr');if(ready)recebe()}
+function destrancar(){aberto=true;modo='';dig=novo='';$('pin').hidden=true;document.body.classList.remove('tr');requestAnimationFrame(anda);if(ready)recebe()}
 async function tecla(k){if(!modo||modo==='espera')return;if(k==='v')return destrancar();if(k==='x'){dig=dig.slice(0,-1);return pts()}
  if(modo==='abre'&&Date.now()<ate){$('pm').textContent=`Muitas tentativas. Espere ${Math.ceil((ate-Date.now())/1000)} segundos.`;return}
  if(dig.length>3)return;dig+=k;pts();$('pm').textContent='';if(dig.length<4)return;
