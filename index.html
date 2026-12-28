@@ -31,6 +31,7 @@ button{cursor:pointer;background:none;border:0;padding:0;min-height:44px;text-al
 #seg0{display:flex;align-items:center;gap:8px;font-weight:700;margin-top:4px}#seg0 svg{width:18px;height:17px;fill:light-dark(#d9a800,#ffd84a);flex:none}
 #eu{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:700;max-width:50%}#en{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#eu i,#qm i{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;font-style:normal;font-weight:800;background:light-dark(#101418,#ffd84a);color:light-dark(#ffd84a,#101418)}
 #dl p{color:var(--soft);margin-bottom:12px}#ll a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:8px 16px;margin-bottom:10px;border:2px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}#ll b{display:block;line-height:1.25}#ll small{color:var(--soft);font-size:14px}#ll span+span{font-weight:700;flex:none}
+.seg2{width:100%;min-height:52px;border:2px solid var(--ink);border-radius:12px;font-weight:700;text-align:center}#rec .seg2{margin:6px 0 4px;background:color-mix(in srgb,var(--bg) 66%,transparent)}
 #dp{text-align:center}#dp h2{margin-bottom:6px}#dp .n{font-size:32px;font-weight:800;letter-spacing:-.02em;line-height:1.2}#dp #pX{color:var(--soft);margin:4px 0 18px}
 #qm{margin:14px 0}#qm div{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px}#qm b{display:block;line-height:1.25}#qm small{color:var(--soft);font-size:14px}
 #hero{padding:8px 20px 14px}#hero .nav{margin-inline:-12px}
@@ -145,7 +146,7 @@ body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 <label id="vari"><input type="checkbox" id="fa">O valor muda todo mês (uso a média)</label>
 <details id="mais"><summary>Mais opções</summary><div class="two" style="grid-template-columns:1fr 1fr"><label>Já paguei uma parte<input id="fj" inputmode="decimal" autocomplete="off" placeholder="0,00"></label><label>Pago por onde<input id="fb" autocomplete="off" maxlength="30" list="bk" placeholder="Nubank"></label></div><datalist id="bk"></datalist>
 <label>Anotação<input id="fo" autocomplete="off" maxlength="120" placeholder="acaba em agosto"></label></details>
-<div id="comp"><b>Comprovante</b><div id="cv"></div><button type="button" id="ca">Anexar comprovante</button><input type="file" id="cf" accept="image/*,application/pdf" hidden></div>
+<div id="comp"><b>Comprovante</b><div id="cv"></div><button type="button" id="ca">Anexar print</button><button type="button" id="cp">Anexar PDF</button><input type="file" id="cf" accept="image/*,application/pdf" hidden></div>
 <p class="err" id="er" hidden></p>
 <div class="act"><button class="main">Salvar</button><button type="button" class="x" id="del"></button><button type="button" class="x" id="can">Cancelar</button></div>
 </form></dialog>
@@ -153,7 +154,8 @@ body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 <dialog id="dv" aria-labelledby="wT"><h2 id="wT"></h2><div id="vw"></div><div class="act"><button type="button" class="main" id="ve">Enviar</button><button type="button" class="x" id="vx">Apagar comprovante</button><button type="button" class="x" id="vf">Fechar</button></div></dialog>
 <dialog id="da" aria-labelledby="aT"><img src="logo-192.png" alt=""><h2 id="aT" style="margin:0">CasalUp</h2><p id="ae"></p><div id="qm"></div><button type="button" class="li" id="av">Avisos de vencimento</button><button type="button" class="li" id="troca">Trocar a senha</button><button type="button" class="li" id="pede" hidden>Voltar a pedir a senha neste celular</button><button type="button" class="li" id="sair">Sair da conta</button><button type="button" class="li" id="af">Fechar</button></dialog>
 <dialog id="dl" aria-labelledby="lT"><h2 id="lT">Avisos de vencimento</h2><p>O aviso vai para a sua agenda do Google, todo mês, às 19h, na véspera. Toque no dia e depois em Salvar na agenda.</p><div id="ll"></div><div class="act"><button type="button" class="x" id="lf">Fechar</button></div></dialog>
-<dialog id="dp" aria-labelledby="pT"><h2 id="pT"></h2><p class="n" id="pV"></p><p id="pX"></p><div class="act"><button type="button" class="main" id="pS"></button><button type="button" class="x" id="pN">Cancelar</button></div></dialog>
+<input type="file" id="pf" accept="image/*" hidden aria-label="Print do comprovante">
+<dialog id="dp" aria-labelledby="pT"><h2 id="pT"></h2><p class="n" id="pV"></p><p id="pX"></p><div class="act"><button type="button" class="main" id="pS"></button><button type="button" class="seg2" id="pP">Paguei e tenho o print</button><button type="button" class="x" id="pN">Cancelar</button></div></dialog>
 <dialog id="di" aria-labelledby="iT"><form id="fi">
 <h2 id="iT"></h2><label>Tudo que entra: salário, comissão, extras<input id="iv" inputmode="decimal" autocomplete="off" placeholder="0,00"></label>
 <div class="act"><button class="main">Salvar</button><button type="button" class="x" id="ican">Cancelar</button></div>
@@ -234,7 +236,7 @@ function resumo(R,T){
  ${L.length?`<div class="card"><h3>Para onde vai o dinheiro</h3>${L.map(([n,v])=>`<div class="pq"><div><span>${esc(n)}</span><span>${brl(v)} · ${v/T<.01?'menos de 1':Math.round(v/T*100)}%</span></div><i style="width:${v/m1*100}%"></i></div>`).join('')}</div>`:''}`}
 function recibos(){const G={};for(const[id,b]of Object.entries(S))if(b.k==='bill')for(const[k,o]of Object.entries(b.m||{}))o.comps?.forEach((c,n)=>(G[k]??=[]).push({id,b,o,c,n}));
  const K=Object.keys(G).sort().reverse(),dt=d=>d?'pg '+d.slice(8)*1+'/'+d.slice(5,7):'Ainda não paga';
- $('rec').innerHTML=K.length?K.map(k=>`<h2>${cap(nome(k))} de ${k.slice(0,4)}</h2><div class="card">${G[k].map(x=>`<button type="button" data-rc="${esc(x.id)}" data-k="${k}" data-i="${esc(x.c.i)}"><span><b>${esc(x.b.name)}${x.o.comps.length>1?' '+(x.n+1):''}</b><small>${esc(dt(x.o.paid)+(x.o.paid&&x.o.por?' · '+x.o.por:''))}</small></span><b>${brl(val(x.b,k).v)}</b></button>`).join('')}</div>`).join(''):'<h2>Recibos</h2><div class="card vz"><b>Nenhum comprovante ainda</b><small>Quando pagar, toque em Compartilhar no app do banco e escolha este app. Ele guarda aqui e marca a conta como paga.</small></div>'}
+ $('rec').innerHTML='<button type="button" class="seg2" data-pr>Adicionar print</button>'+(K.length?K.map(k=>`<h2>${cap(nome(k))} de ${k.slice(0,4)}</h2><div class="card">${G[k].map(x=>`<button type="button" data-rc="${esc(x.id)}" data-k="${k}" data-i="${esc(x.c.i)}"><span><b>${esc(x.b.name)}${x.o.comps.length>1?' '+(x.n+1):''}</b><small>${esc(dt(x.o.paid)+(x.o.paid&&x.o.por?' · '+x.o.por:''))}</small></span><b>${brl(val(x.b,k).v)}</b></button>`).join('')}</div>`).join(''):'<h2>Recibos</h2><div class="card vz"><b>Nenhum comprovante ainda</b><small>Tire um print do pagamento e toque em Adicionar print, ou use o Compartilhar do banco e escolha o CasalUp.</small></div>')}
 const renda=k=>{const m=S.renda?.m||{};if(m[k])return{v:m[k].v,e:false};const h=hist(m,k);return h.length?{v:Math.round(h.reduce((a,c)=>a+c,0)/h.length*100)/100,e:h.length>1}:{v:0}};
 function chips(){$('chips').innerHTML=BASE.map(([n],i)=>`<button data-c="${i}" aria-pressed="${pick.has(i)}">${n}</button>`).join('');$('go').hidden=!pick.size;$('go').textContent=`Montar ${nome(view)} com ${pick.size} ${pick.size>1?'contas':'conta'}`}
 
@@ -250,8 +252,15 @@ const paga=(b,k,o)=>{const x=val(b,k),n=new Date();if(o.v==null){o.v=x.v;o.a=1}o
 // Tocar na bolinha só pergunta; a conta muda depois da confirmação
 let pid=null;
 function confirma(id){const b=S[id],o=b.m?.[view],pg=o?.paid;pid=id;$('pT').textContent=pg?`${b.name} não foi paga?`:`Você já pagou ${b.name}?`;$('pV').textContent=brl(val(b,view).v);
- $('pX').textContent=pg?'Ela volta para a lista de contas a pagar.':'Conta de '+nome(view)+', vence dia '+b.day+'.';$('pS').textContent=pg?'Voltar para não paga':'Sim, já paguei';$('dp').showModal()}
+ $('pX').textContent=pg?'Ela volta para a lista de contas a pagar.':'Conta de '+nome(view)+', vence dia '+b.day+'.';$('pS').textContent=pg?'Voltar para não paga':'Sim, já paguei';$('pP').hidden=!!pg;$('dp').showModal()}
 $('pS').onclick=()=>{const id=pid;$('dp').close();if(S[id])troca_(id)};$('pN').onclick=()=>$('dp').close();
+// Print da galeria: com conta escolhida, guarda nela; vindo da aba Recibos, usa a mesma tela do Compartilhar para escolher a conta
+let alvo=null;
+$('pP').onclick=()=>{alvo={id:pid,k:view};$('pf').click()};
+$('pf').onchange=async()=>{const f=$('pf').files[0],a=alvo;$('pf').value='';if(!f)return;$('dp').close();
+ if(!a){try{const h=await caches.open('recebido');await h.put('arquivo',new Response(f,{headers:{'content-type':f.type||'application/octet-stream','x-nome':encodeURIComponent(f.name||'')}}));recebe()}catch{toast('Não consegui abrir o print. Tente de novo.')}return}
+ if(!S[a.id])return;toast('Guardando o print…');
+ try{const p=await prepara(f);if(!S[a.id])return;const{i,was}=guarda(a.id,a.k,p,true);toast(S[a.id].name+' paga, com print',()=>{put(a.id,was);db.doc(base+'/'+i).delete().catch(()=>{})})}catch(e){toast(e.message)}};
 function troca_(id){const b=clone(S[id]);b.m??={};const o=b.m[view]||{};
   if(o.paid){delete o.paid;delete o.por;if(o.a){delete o.v;delete o.a}if(Object.keys(o).length)b.m[view]=o;else delete b.m[view]}
   else{paga(b,view,o);b.m[view]=o}
@@ -296,7 +305,7 @@ $('fn').onchange=()=>{if(cur||!/\d/.test($('fn').value)||$('fv').value)return;co
 let casaM=null;
 const vai=a=>{aba=a;draw();scrollTo(0,0)};$('tr').onclick=()=>vai('res');$('tp').onclick=()=>vai('rec');
 $('res').onclick=e=>{const t=e.target.closest('[data-mes]');if(t){view=t.dataset.mes;first=false;draw();$('res').querySelector('[aria-pressed=true]').focus()}};
-$('rec').onclick=e=>{const t=e.target.closest('[data-rc]');if(t)abre(t.dataset.rc,t.dataset.k,t.dataset.i)};
+$('rec').onclick=e=>{if(e.target.closest('[data-pr]')){alvo=null;return $('pf').click()}const t=e.target.closest('[data-rc]');if(t)abre(t.dataset.rc,t.dataset.k,t.dataset.i)};
 $('novo').onclick=()=>open_(null);$('tc').onclick=()=>{if(aba==='contas'&&casaM)view=casaM;vai('contas')};
 // Quem usa: cada pessoa tem um registro com o primeiro nome e a última vez que abriu o app
 let eu=null,marcou=0;
@@ -331,8 +340,8 @@ function guarda(id,k,p,pagar){ // guarda o arquivo e liga na conta do mês k
  db.doc(base+'/'+i).set({k:'comp',t:p.t,d:p.d,conta:id,mes:k}).catch(()=>{solta(id,k,i);toast('O comprovante não foi salvo. Tente de novo.')});
  return{i,was:put(id,b)}}
 function solta(id,k,i){if(!S[id])return;const b=clone(S[id]),o=b.m?.[k];if(!o?.comps)return;o.comps=o.comps.filter(c=>c.i!==i);if(!o.comps.length)delete o.comps;if(!Object.keys(o).length)delete b.m[k];return put(id,b)}
-function comps(){const l=cur&&S[cur]?.m?.[view]?.comps||[];$('comp').hidden=!cur;$('cv').innerHTML=l.map((c,n)=>`<button type="button" data-v="${n}">Ver comprovante${l.length>1?' '+(n+1):''}</button>`).join('');$('ca').textContent=l.length?'Anexar outro':'Anexar comprovante'}
-$('ca').onclick=()=>$('cf').click();
+function comps(){const l=cur&&S[cur]?.m?.[view]?.comps||[];$('comp').hidden=!cur;$('cv').innerHTML=l.map((c,n)=>`<button type="button" data-v="${n}">Ver comprovante${l.length>1?' '+(n+1):''}</button>`).join('');$('ca').textContent=l.length?'Anexar outro print':'Anexar print'}
+$('ca').onclick=()=>{$('cf').accept='image/*';$('cf').click()};$('cp').onclick=()=>{$('cf').accept='application/pdf';$('cf').click()};
 $('cf').onchange=async()=>{const f=$('cf').files[0],id=cur,k=view;$('cf').value='';if(!f||!S[id])return;$('ca').textContent='Guardando…';$('er').hidden=true;
  try{const p=await prepara(f);guarda(id,k,p,!S[id].m?.[k]?.part)}catch(e){$('er').textContent=e.message;$('er').hidden=false}comps()};
 
