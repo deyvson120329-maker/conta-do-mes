@@ -2,8 +2,8 @@
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
 import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
 import {initializeFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,setDoc,updateDoc,deleteField,FieldPath,getDoc,deleteDoc,onSnapshot,query,where} from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
-import {config} from './config.js?v=25';
-import {dif} from './dif.js?v=25';
+import {config} from './config.js?v=26';
+import {dif} from './dif.js?v=26';
 
 const app=initializeApp(config),auth=getAuth(app);auth.languageCode='pt-BR';
 const fs=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})});

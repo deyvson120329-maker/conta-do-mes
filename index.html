@@ -142,11 +142,13 @@ body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 #da img{width:84px;height:84px;border-radius:22px;display:block}#pl{display:flex;align-items:center;gap:12px;min-height:44px;margin:0}#pl input{width:26px;height:26px;min-height:0;margin:0;flex:none;accent-color:light-dark(#101418,#ffd84a)}@media(max-height:760px){#pin{gap:14px}#pin #pk{gap:10px 20px;grid-template-columns:repeat(3,66px)}#pin #pk button{height:66px}}
 #pd{display:none}
 /* Entrada: fundo escuro do logo com um brilho da cor do mês */
-.ent,#abre{color-scheme:dark;color:#fff;background:radial-gradient(90% 55% at 50% 24%,color-mix(in srgb,var(--mes) 30%,transparent),transparent),#101418}
+.ent{color-scheme:dark;color:#fff;background:radial-gradient(90% 55% at 50% 24%,color-mix(in srgb,var(--mes) 30%,transparent),transparent),#101418}
 .ent canvas{width:min(70vw,270px);height:clamp(112px,25vh,236px);flex:none;display:block}
 #po{font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.2;overflow-wrap:anywhere}#po[hidden]{display:none}#pm{min-height:22px}#pin #po:not([hidden])+#pt{font-size:17px;font-weight:600;color:#ffffffb8}
 .chega>header,.chega>main{animation:chega .38s ease-out}@keyframes chega{from{opacity:0;transform:translateY(14px)}}@media(prefers-reduced-motion:reduce){.chega>*{animation:none!important}}
-@keyframes solta{to{opacity:0;visibility:hidden}}#abre{animation:solta .3s 7.5s forwards;position:fixed;inset:0;z-index:12;display:grid;place-items:center;cursor:pointer;transition:opacity .3s}#abre .pa{display:grid;justify-items:center;gap:20px;transition:transform .42s cubic-bezier(.3,.9,.3,1),opacity .25s}#abre canvas{width:min(112vw,480px);height:min(104vw,446px);margin:-60px 0 -84px}#abre b{font-size:40px;font-weight:800;letter-spacing:-.03em;color:#ffd84a;opacity:0;transform:translateY(14px)}#abre.n b{opacity:1;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.2,1.5,.4,1)}#abre.sai{opacity:0;pointer-events:none}#abre.sai.leva b{opacity:0;transition:opacity .15s}#abre.sai.zoom .pa{transform:scale(1.25)}
+@keyframes solta{to{opacity:0;visibility:hidden}}#abre{animation:solta .3s 7.5s forwards;position:fixed;inset:0;z-index:12;display:grid;place-items:center;cursor:pointer;transition:opacity .3s}#abre .pa{position:relative;display:grid;justify-items:center;transition:transform .42s cubic-bezier(.3,.9,.3,1),opacity .25s}#abre{color-scheme:dark;background:#101418}#abre::before{content:'';position:absolute;inset:0;background:radial-gradient(90% 55% at 50% 44%,color-mix(in srgb,var(--mes) 26%,transparent),transparent);opacity:0;transition:opacity .7s}#abre.v::before{opacity:1}
+/* No começo o logo tem o tamanho do ícone que o Android mostra (40% da largura); depois cresce */
+#abre canvas{width:min(112vw,480px);height:min(112vw,480px);transform:scale(.66);transition:transform .6s cubic-bezier(.3,1.25,.4,1)}#abre.v canvas{transform:scale(1) translateY(-7%)}#abre b{position:absolute;top:80%;font-size:40px;font-weight:800;letter-spacing:-.03em;color:#ffd84a;opacity:0;transform:translateY(14px)}#abre.n b{opacity:1;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.2,1.5,.4,1)}#abre.sai{opacity:0;pointer-events:none}#abre.sai.leva b{opacity:0;transition:opacity .15s}#abre.sai.zoom .pa{transform:scale(1.25)}
 @media(max-height:640px){.ent canvas{height:92px}#pin{gap:8px!important}#po{font-size:22px}#pin #pk{gap:8px 20px!important}#pin #pk button{height:60px!important}}
 @media(prefers-reduced-motion:reduce){#abre,#abre *{transition:none!important}}
 #pk{display:grid;grid-template-columns:repeat(3,76px);gap:14px}#pk button{height:76px;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:28px;font-weight:700;text-align:center}
@@ -182,7 +184,7 @@ body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 <div class="act"><button class="main">Salvar</button><button type="button" class="x" id="ican">Cancelar</button></div>
 </form></dialog>
 
-<script src="casal.js?v=25"></script>
+<script src="casal.js?v=26"></script>
 <script>
 // Se os bonecos não carregarem (ou vier uma versão antiga guardada no celular), o app abre e funciona sem eles
 {const nada=()=>{},a=()=>({caixa:[0,0,1,1],acende:nada,parado:nada,pinta:nada,quadro:nada,anima:async()=>{},abre:async()=>{}});window.Casal=Object.assign({cena:async()=>{},mini:nada,fecha:nada,arte:a},window.Casal)}
@@ -510,8 +512,8 @@ const AB=Casal.arte($('aa'),150);let abriu=false,soltou=false;const pronta=()=>{
 function fechaAb(){const a=$('abre');if(!a||!abriu||!soltou||a.classList.contains('sai'))return;const al=!$('pin').hidden?$('pa'):!$('login').hidden?$('la'):null;
  if(al&&al.clientWidth){const d=al.getBoundingClientRect(),o=$('aa').getBoundingClientRect(),B=AP.caixa,A=AB.caixa,z=Math.min(d.width/B[2],d.height/B[3])/Math.min(o.width/A[2],o.height/A[3]),p=a.firstElementChild,pr=p.getBoundingClientRect();p.style.transformOrigin=`${o.left+o.width/2-pr.left}px ${o.top+o.height/2-pr.top}px`;p.style.transform=`translate(${d.left+d.width/2-o.left-o.width/2}px,${d.top+d.height/2-o.top-o.height/2}px) scale(${z})`;a.classList.add('leva');a.style.transitionDelay='.2s'}else a.classList.add('zoom');
  a.classList.add('sai');setTimeout(()=>{a.remove();draw()},540)}
-{const A=AB,rapido=calmo.matches||new URLSearchParams(location.search).has('recebido');const fim=()=>{if(soltou)return;soltou=true;$('abre')?.classList.add('n');fechaAb()};
- if(rapido){A.parado(4,1);fim()}else{setTimeout(()=>$('abre')?.classList.add('n'),1020);A.abre().then(fim)}
+{const A=AB,rapido=calmo.matches||new URLSearchParams(location.search).has('recebido');const fim=()=>{if(soltou)return;soltou=true;$('abre')?.classList.add('n','v');fechaAb()};
+ if(rapido){A.parado(4,1);fim()}else{A.quadro(0);setTimeout(()=>$('abre')?.classList.add('v'),160);setTimeout(()=>$('abre')?.classList.add('n'),760);A.abre().then(fim)}
  $('abre').onclick=()=>{A.parado(4,1);fim()};setTimeout(()=>{soltou=true;pronta()},7000);barra()}
 let diaV=new Date().toDateString();
 function virou(){const d=new Date().toDateString();if(!ready||d===diaV)return;diaV=d;if(casaM&&casaM<now()){if(view===casaM)view=now();casaM=now()}draw()}
@@ -546,6 +548,6 @@ window.contas={
 navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 }
 </script>
-<script type="module" src="nuvem.js?v=25"></script>
+<script type="module" src="nuvem.js?v=26"></script>
 </body>
 </html>

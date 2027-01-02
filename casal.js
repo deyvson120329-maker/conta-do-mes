@@ -114,19 +114,21 @@ function arte(cv,folga=0){const BX=[BX0[0]-folga,BX0[1]-folga,BX0[2]+2*folga,BX0
  function pinta(ag){const D=Math.min(3,devicePixelRatio||1),W=Math.round(cv.clientWidth*D),H=Math.round(cv.clientHeight*D);if(!W||!H)return;if(cv.width!==W||cv.height!==H){cv.width=f.width=W;cv.height=f.height=H}
   const c=cv.getContext('2d'),y=f.getContext('2d'),k=Math.min(W/BX[2],H/BX[3]),ox=(W-BX[2]*k)/2-BX[0]*k+(E.treme?Math.sin(ag/22)*16*E.treme*k:0),oy=(H-BX[3]*k)/2-BX[1]*k,t=E.t??9,tom=rgb(E.tom);
   for(const x of[c,y]){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);x.setTransform(k,0,0,k,ox,oy)}
-  DG.forEach(([x,top],i)=>{const u=mola(K(t,.05+i*.09,.6+i*.09)),h=(757-top)*u;if(h<2)return;c.fillStyle=mix(APAG,tom,vis.lit[i]);c.beginPath();c.roundRect(x,757-h,108,h,[Math.min(14,h),Math.min(14,h),0,0]);c.fill()});
+  const A=E.t!=null,sobe=i=>A?sino(K(t,.18+i*.085,.56+i*.085)):0;
+  DG.forEach(([x,top],i)=>{const b=sobe(i),h=757-top+b*26;c.fillStyle=A&&b?mix(tom,[255,246,205],b*.85):mix(APAG,tom,vis.lit[i]);c.beginPath();c.roundRect(x,757-h,108,h,[14,14,0,0]);c.fill()});
   // eles pulam do chão até a pose do logo
-  const T9=E.t!=null&&t<1.3,g=x=>x<373?684:x<512?617:547,e=T9?salto(t,[330,757],[551,547],.5,.9,120,98):salto(9,[551,547],[551,547],0,.1,0,98),h=T9?salto(t,[190,757],[331,684],.62,.98,110):salto(9,[331,684],[331,684],0,.1,0);maos(e,h,{aponta:1-.75*e.ar});logo(e,h,581,g,T9?io(K(t,.98,1.2)):1);
+  const g=x=>x<373?684:x<512?617:547,e=salto(9,[551,547],[551,547],0,.1,0,98),h=salto(9,[331,684],[331,684],0,.1,0);maos(e,h);logo(e,h,581,g,1);if(A){E.pulo=0;const z=[sino(K(t,.34,.78))*62,sino(K(t,.26,.7))*52],ag=sino(K(t,.76,.96))*12;[e,h].forEach((s,n)=>{const d=z[n];s.vy=K(t,.3,.5)*(1-K(t,.5,.75))*-500;s.y-=d-ag;s.f=s.f.map(([a,b],i)=>[a,b-d-(i?1:.4)*d*.25]);s.m=s.m.map(([a,b],i)=>[a,b-(n===0&&i===0?z[0]*1.15:(z[0]+z[1])/2)]);s.jo=s.jo?.map(([a,b])=>[a,b-d+ag*.5])})}
   if(E.pulo)for(const s of[e,h]){const z=E.pulo*58;s.y-=z;s.f=s.f.map(([a,b],i)=>[a,b-z-i*10*E.pulo]);s.m=s.m.map(([a,b])=>[a,b-z]);s.jo=s.jo?.map(([a,b])=>[a,b-z])}
-  y.cor=AM;casal(y,e,h);c.setTransform(1,0,0,1,0,0);c.globalAlpha=T9?K(t,.28,.46):1;c.drawImage(f,0,0);c.globalAlpha=1;c.setTransform(k,0,0,k,ox,oy);
-  const u=E.t==null?1:mola(K(t,1.02,1.6)),on=K(t,1.02,1.03),q3=t-1.02;if(on){if(q3<.6&&E.t!=null){const w=K(q3,0,.55);c.strokeStyle=`rgba(255,216,74,${.6*(1-w)})`;c.lineWidth=12*(1-w)+1;c.beginPath();c.arc(720,326,50+fora(w)*110,0,7);c.stroke()}
-   c.save();c.shadowColor=E.tom;c.shadowBlur=26*k*vis.cor;c.fillStyle=mix(APAG,tom,vis.cor);coracao(c,720,324,62*u*(1+.16*E.pulo));c.restore()}}
+  y.cor=AM;casal(y,e,h);c.setTransform(1,0,0,1,0,0);c.drawImage(f,0,0);c.globalAlpha=1;c.setTransform(k,0,0,k,ox,oy);
+  const q3=t-.62,bt=A?1+.34*Math.max(0,sino(K(t,.62,.9)))+.14*sino(K(t,.94,1.18)):1;{if(A&&q3>0&&q3<.7){for(const a of[0,.12]){const w=K(q3,a,a+.55);if(w>0&&w<1){c.strokeStyle=`rgba(255,216,74,${.55*(1-w)})`;c.lineWidth=12*(1-w)+1;c.beginPath();c.arc(720,326,58+fora(w)*130,0,7);c.stroke()}}
+    for(let k=0;k<9;k++){const a=-PI*(.02+.96*k/8),w=K(q3,0,.5),R1=78+fora(w)*84;if(w<1){c.fillStyle=`rgba(255,216,74,${1-w})`;coracao(c,720+Math.cos(a)*R1,322+Math.sin(a)*R1,(5+rnd(k)*6)*(1-w*.5))}}}
+   c.save();c.shadowColor=E.tom;c.shadowBlur=26*k*vis.cor*(A?K(t,.5,.8):1);c.fillStyle=mix(APAG,tom,vis.cor);coracao(c,720,324,62*bt*(1+.16*E.pulo));c.restore()}}
  function roda(a){const d=Math.min(.05,(a-(ult||a))/1000);ult=a;let vivo=false;q.lit.forEach((v,i)=>{vis.lit[i]+=(v-vis.lit[i])*Math.min(1,d*16);if(Math.abs(v-vis.lit[i])>.01)vivo=true;else vis.lit[i]=v});vis.cor+=(q.cor-vis.cor)*Math.min(1,d*16);if(Math.abs(q.cor-vis.cor)>.01)vivo=true;else vis.cor=q.cor;
   if(E.an){const u=(a-E.a0)/E.an;if(E.a0==null){E.a0=a;vivo=true}else if(u<1){vivo=true;E.pulo=E.tipo==='pula'?Math.sin(u*PI):0;E.treme=E.tipo==='treme'?1-u:0}else{E.an=0;E.pulo=E.treme=0;const k=fim;fim=null;k?.()}}
   if(E.tl!=null){if(E.t0==null)E.t0=a;E.t=(a-E.t0)/1000;if(E.t<E.tl)vivo=true;else{E.t=null;E.tl=null;const k=E.pronto;E.pronto=null;k?.()}}
   pinta(a);raf=vivo?requestAnimationFrame(roda):0;if(!vivo)ult=0}
  const acorda=()=>{if(!raf)raf=requestAnimationFrame(roda)};
- const o={caixa:BX,acende(n,cor=0,tom=AM){q.lit=[0,1,2,3].map(i=>i<n?1:0);q.cor=cor;E.tom=tom;acorda()},anima(tipo,ms){return new Promise(r=>{fim?.();fim=r;E.tipo=tipo;E.an=ms;E.a0=null;acorda()})},abre(s=1.55){return new Promise(r=>{E.t=0;E.tl=s;E.t0=null;E.pronto=r;acorda()})},
+ const o={caixa:BX,acende(n,cor=0,tom=AM){q.lit=[0,1,2,3].map(i=>i<n?1:0);q.cor=cor;E.tom=tom;acorda()},anima(tipo,ms){return new Promise(r=>{fim?.();fim=r;E.tipo=tipo;E.an=ms;E.a0=null;acorda()})},abre(s=1.5){return new Promise(r=>{E.t=0;E.tl=s;E.t0=null;E.pronto=r;acorda()})},
   parado(n,cor,tom=AM){q.lit=[0,1,2,3].map(i=>i<n?1:0);vis.lit=[...q.lit];vis.cor=q.cor=cor;E.tom=tom;E.an=0;E.tl=null;E.t=null;pinta(0)},quadro(t){E.t=t;pinta(0)},pinta:()=>{if(!raf)pinta(0)}};
  addEventListener('resize',o.pinta);return o}
 window.Casal={arte,_:{logo,casal,salto,maos},cena,mini,passo:.78,fecha:()=>vivo?.(),tipos:TIPOS}})();
