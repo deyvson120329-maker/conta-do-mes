@@ -146,7 +146,7 @@ body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 .ent canvas{width:min(70vw,270px);height:clamp(112px,25vh,236px);flex:none;display:block}
 #po{font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.2;overflow-wrap:anywhere}#po[hidden]{display:none}#pm{min-height:22px}#pin #po:not([hidden])+#pt{font-size:17px;font-weight:600;color:#ffffffb8}
 .chega>header,.chega>main{animation:chega .38s ease-out}@keyframes chega{from{opacity:0;transform:translateY(14px)}}@media(prefers-reduced-motion:reduce){.chega>*{animation:none!important}}
-#abre{position:fixed;inset:0;z-index:12;display:grid;place-items:center;cursor:pointer;transition:opacity .3s}#abre .pa{display:grid;justify-items:center;gap:20px;transition:transform .42s cubic-bezier(.3,.9,.3,1),opacity .25s}#abre canvas{width:min(112vw,480px);height:min(104vw,446px);margin:-60px 0 -84px}#abre b{font-size:40px;font-weight:800;letter-spacing:-.03em;color:#ffd84a;opacity:0;transform:translateY(14px)}#abre.n b{opacity:1;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.2,1.5,.4,1)}#abre.sai{opacity:0;pointer-events:none}#abre.sai.leva b{opacity:0;transition:opacity .15s}#abre.sai.zoom .pa{transform:scale(1.25)}
+@keyframes solta{to{opacity:0;visibility:hidden}}#abre{animation:solta .3s 7.5s forwards;position:fixed;inset:0;z-index:12;display:grid;place-items:center;cursor:pointer;transition:opacity .3s}#abre .pa{display:grid;justify-items:center;gap:20px;transition:transform .42s cubic-bezier(.3,.9,.3,1),opacity .25s}#abre canvas{width:min(112vw,480px);height:min(104vw,446px);margin:-60px 0 -84px}#abre b{font-size:40px;font-weight:800;letter-spacing:-.03em;color:#ffd84a;opacity:0;transform:translateY(14px)}#abre.n b{opacity:1;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.2,1.5,.4,1)}#abre.sai{opacity:0;pointer-events:none}#abre.sai.leva b{opacity:0;transition:opacity .15s}#abre.sai.zoom .pa{transform:scale(1.25)}
 @media(max-height:640px){.ent canvas{height:92px}#pin{gap:8px!important}#po{font-size:22px}#pin #pk{gap:8px 20px!important}#pin #pk button{height:60px!important}}
 @media(prefers-reduced-motion:reduce){#abre,#abre *{transition:none!important}}
 #pk{display:grid;grid-template-columns:repeat(3,76px);gap:14px}#pk button{height:76px;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:28px;font-weight:700;text-align:center}
@@ -182,7 +182,11 @@ body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 <div class="act"><button class="main">Salvar</button><button type="button" class="x" id="ican">Cancelar</button></div>
 </form></dialog>
 
-<script src="casal.js"></script>
+<script src="casal.js?v=25"></script>
+<script>
+// Se os bonecos não carregarem (ou vier uma versão antiga guardada no celular), o app abre e funciona sem eles
+{const nada=()=>{},a=()=>({caixa:[0,0,1,1],acende:nada,parado:nada,pinta:nada,quadro:nada,anima:async()=>{},abre:async()=>{}});window.Casal=Object.assign({cena:async()=>{},mini:nada,fecha:nada,arte:a},window.Casal)}
+</script>
 <script>
 {
 const $=i=>document.getElementById(i),MS='janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro'.split(' ');
@@ -539,9 +543,9 @@ window.contas={
  $('inx').onclick=()=>{$('ins').hidden=true;try{localStorage.naoinst='1'}catch{}};
  if(ios)mostra('No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.','');
  else if(and)setTimeout(()=>{if(!pede)mostra('Abra pelo Chrome para poder instalar. Se já instalou, abra pelo ícone.','Abrir no Chrome',`intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`)},5000)}
-navigator.serviceWorker?.register('sw.js').catch(()=>{});
+navigator.serviceWorker?.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 }
 </script>
-<script type="module" src="nuvem.js"></script>
+<script type="module" src="nuvem.js?v=25"></script>
 </body>
 </html>
