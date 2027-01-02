@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>CasalUp</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><meta name="apple-mobile-web-app-title" content="CasalUp">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#101418"><meta name="apple-mobile-web-app-title" content="CasalUp">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="logo-192.png"><link rel="apple-touch-icon" href="logo-apple-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
 <style>
@@ -25,6 +25,7 @@ button{cursor:pointer;background:none;border:0;padding:0;min-height:44px;text-al
 </style>
 </head>
 <body>
+<div id="abre"><div class="pa"><canvas id="aa"></canvas><b>CasalUp</b></div></div>
 <style>
 .top{padding-block:calc(14px + env(safe-area-inset-top,0px)) 0}
 .app{display:flex;align-items:center;gap:12px;margin-bottom:14px}.app img{width:46px;height:46px;border-radius:14px}.app b{font-size:20px;font-weight:800;letter-spacing:-.01em}
@@ -81,12 +82,12 @@ h2{font-size:16px;font-weight:700;color:var(--soft);margin:18px 4px 8px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 .chips button,.seg button{border:2px solid var(--line);border-radius:12px;padding:8px 16px;font-weight:700}
 [aria-pressed=true]{background:light-dark(#101418,#ffd84a);border-color:light-dark(#101418,#ffd84a)!important;color:light-dark(#ffd84a,#101418)}
-#login p{color:var(--soft);margin-bottom:16px}#login .main{width:100%}#login .t{font-size:26px;font-weight:800;line-height:1.15;margin-bottom:8px;color:var(--ink)}#login{text-align:center;padding-top:14vh}#login img{margin-inline:auto}
+#login p{color:var(--soft);margin-bottom:16px}#login .main{width:100%}#login .t{font-size:26px;font-weight:800;line-height:1.15;margin-bottom:8px;color:var(--ink)}#login{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;overflow:auto}#login[hidden]{display:none}#login .nm{font-size:40px;font-weight:800;letter-spacing:-.03em;color:#ffd84a;margin:14px 0 4px}#login>.t{font-size:20px;font-weight:700;margin-bottom:26px}#login>.main{max-width:340px}#login #ins{max-width:340px;width:100%;margin-top:22px}
 #start .t{font-size:26px;font-weight:800;line-height:1.15;margin-bottom:8px}#start p{color:var(--soft)}#start .t{color:var(--ink)}#start .main{width:100%}
 </style>
 <main class="w">
 <div class="card" id="ins" hidden><b id="it"></b><p id="ix"></p><a class="main" id="ib"></a><button type="button" id="inx">Agora não</button></div>
-<section id="login" hidden><img src="logo-192.png" alt=""><p class="t">Contas da casa, em um lugar só</p><p id="lm">Entre com o Google para abrir a lista.</p><button class="main" id="gg">Entrar com Google</button></section>
+<section id="login" class="ent" hidden><canvas id="la"></canvas><b class="nm">CasalUp</b><p class="t">As contas da casa, juntos</p><p id="lm">Entre com o Google para abrir a lista.</p><button class="main" id="gg">Entrar com Google</button></section>
 <button id="old" hidden></button>
 <section id="start" hidden>
 <p class="t">Quais contas você paga todo mês?</p>
@@ -135,15 +136,23 @@ label{display:block;font-weight:700;margin-bottom:14px}label input{margin-top:4p
 <div id="toast" role="status" hidden><span></span><button>Desfazer</button></div>
 
 <style>
-#pin{position:fixed;inset:0;z-index:9;background:var(--tom),var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:20px;text-align:center}
+#pin{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
 body.tr>*:not(#pin){visibility:hidden}body.tr{overflow:hidden}
 #pt{font-size:26px;font-weight:800;line-height:1.15}#pm{min-height:24px;font-weight:700}
-#pin img,#login img,#da img{width:84px;height:84px;border-radius:22px;display:block}#login img{margin-bottom:18px}#pl{display:flex;align-items:center;gap:12px;min-height:44px;margin:0}#pl input{width:26px;height:26px;min-height:0;margin:0;flex:none;accent-color:light-dark(#101418,#ffd84a)}@media(max-height:760px){#pin{gap:14px}#pin img{display:none}#pin #pk{gap:10px 20px;grid-template-columns:repeat(3,66px)}#pin #pk button{height:66px}}
-#pd{display:flex;gap:18px}#pd i{width:18px;height:18px;border-radius:50%;border:2.5px solid var(--ink)}#pd i.c{background:var(--ink)}
+#da img{width:84px;height:84px;border-radius:22px;display:block}#pl{display:flex;align-items:center;gap:12px;min-height:44px;margin:0}#pl input{width:26px;height:26px;min-height:0;margin:0;flex:none;accent-color:light-dark(#101418,#ffd84a)}@media(max-height:760px){#pin{gap:14px}#pin #pk{gap:10px 20px;grid-template-columns:repeat(3,66px)}#pin #pk button{height:66px}}
+#pd{display:none}
+/* Entrada: fundo escuro do logo com um brilho da cor do mês */
+.ent,#abre{color-scheme:dark;color:#fff;background:radial-gradient(90% 55% at 50% 24%,color-mix(in srgb,var(--mes) 30%,transparent),transparent),#101418}
+.ent canvas{width:min(70vw,270px);height:clamp(112px,25vh,236px);flex:none;display:block}
+#po{font-size:26px;font-weight:800;letter-spacing:-.01em;line-height:1.2;overflow-wrap:anywhere}#po[hidden]{display:none}#pm{min-height:22px}#pin #po:not([hidden])+#pt{font-size:17px;font-weight:600;color:#ffffffb8}
+.chega>header,.chega>main{animation:chega .38s ease-out}@keyframes chega{from{opacity:0;transform:translateY(14px)}}@media(prefers-reduced-motion:reduce){.chega>*{animation:none!important}}
+#abre{position:fixed;inset:0;z-index:12;display:grid;place-items:center;cursor:pointer;transition:opacity .3s}#abre .pa{display:grid;justify-items:center;gap:20px;transition:transform .42s cubic-bezier(.3,.9,.3,1),opacity .25s}#abre canvas{width:min(112vw,480px);height:min(104vw,446px);margin:-60px 0 -84px}#abre b{font-size:40px;font-weight:800;letter-spacing:-.03em;color:#ffd84a;opacity:0;transform:translateY(14px)}#abre.n b{opacity:1;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.2,1.5,.4,1)}#abre.sai{opacity:0;pointer-events:none}#abre.sai.leva b{opacity:0;transition:opacity .15s}#abre.sai.zoom .pa{transform:scale(1.25)}
+@media(max-height:640px){.ent canvas{height:92px}#pin{gap:8px!important}#po{font-size:22px}#pin #pk{gap:8px 20px!important}#pin #pk button{height:60px!important}}
+@media(prefers-reduced-motion:reduce){#abre,#abre *{transition:none!important}}
 #pk{display:grid;grid-template-columns:repeat(3,76px);gap:14px}#pk button{height:76px;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:28px;font-weight:700;text-align:center}
 #pk .t{background:none;font-size:15px}#pk button:active{background:color-mix(in srgb,var(--ink) 20%,transparent)}
 </style>
-<section id="pin" hidden aria-labelledby="pt"><img src="logo-192.png" alt=""><p id="pt"></p><div id="pd" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="pm" role="status"></p><div id="pk"></div><label id="pl"><input type="checkbox" id="pc">Não pedir mais neste celular</label></section>
+<section id="pin" class="ent" hidden aria-labelledby="pt"><canvas id="pa" aria-hidden="true"></canvas><p id="po"></p><p id="pt"></p><div id="pd" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p id="pm" role="status"></p><div id="pk"></div><label id="pl"><input type="checkbox" id="pc">Não pedir mais neste celular</label></section>
 <dialog id="dlg" aria-labelledby="dT"><form id="f">
 <h2 id="dT"></h2>
 <label>Nome<input id="fn" placeholder="luz 180 dia 10" autocomplete="off" maxlength="60"></label>
@@ -209,7 +218,8 @@ function row(r){const p=r.b.type==='parcela'?' · parcela '+(diff(view,r.b.start
 const TONS=[[255,107,94],[255,154,74],[255,216,74],[196,222,84],[79,207,122]];
 function cor(p){const x=Math.max(0,Math.min(1,p))*(TONS.length-1),i=Math.min(TONS.length-2,Math.floor(x));return`rgb(${TONS[i].map((c,n)=>Math.round(c+(TONS[i+1][n]-c)*(x-i))).join()})`}
 const escuro=matchMedia('(prefers-color-scheme:dark)');
-function pinta(p){const c=p==null?'rgb(201,208,213)':cor(p),f=escuro.matches?[16,20,24]:[255,255,255];document.documentElement.style.setProperty('--mes',c);document.querySelector('meta[name=theme-color]').content=`rgb(${c.match(/\d+/g).map((v,n)=>Math.round(v*.42+f[n]*.58)).join()})`}
+const barra=()=>{if(!$('pin').hidden||!$('login').hidden||$('abre'))document.querySelector('meta[name=theme-color]').content='#101418'};
+function pinta(p){const c=p==null?'rgb(201,208,213)':cor(p),f=escuro.matches?[16,20,24]:[255,255,255];document.documentElement.style.setProperty('--mes',c);document.querySelector('meta[name=theme-color]').content=`rgb(${c.match(/\d+/g).map((v,n)=>Math.round(v*.42+f[n]*.58)).join()})`;if(p!=null)try{localStorage.corMes=c}catch{}barra()}
 // Escada do logo: um degrau por conta (até 12), com o coração no topo. O casal (casal.js) sobe um degrau a cada conta paga
 const E={q:0,c:0,em:null,p:0,falta:0,chave:'',onde:'',pagou:null,raf:0,entrou:false};
 function escada(n,p,falta=0,total=0){const q=Math.min(n,12),e=$('esc');E.q=q;E.n=n;E.c=n?(p===n?q:Math.min(q-1,Math.floor(p/n*q))):0;E.tudo=n>0&&p===n;E.chave=view+'/'+q;E.novo={p,falta,total};e.hidden=!n;
@@ -471,39 +481,51 @@ draw();
 let modo='',dig='',novo='',aberto=false,saiu=0,erros=0,ate=0;
 const emb=async(p,sal)=>[...new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:200000,salt:new TextEncoder().encode(sal)},await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']),256))].map(b=>b.toString(16).padStart(2,'0')).join('');
 $('pk').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'x'].map(n=>n===''?'<button type="button" class="t" data-k="v" hidden>Voltar</button><span></span>':n==='x'?'<button type="button" class="t" data-k="x">Apagar</button>':`<button type="button" data-k="${n}">${n}</button>`).join('');
-const vol=$('pk').querySelector('[data-k=v]'),pts=()=>[...$('pd').children].forEach((i,n)=>i.classList.toggle('c',n<dig.length));
+const vol=$('pk').querySelector('[data-k=v]'),pts=()=>{[...$('pd').children].forEach((i,n)=>i.classList.toggle('c',n<dig.length));AP.acende(dig.length,0)};
 function trancar(m,msg=''){window.Casal?.fecha();modo=m;dig='';pts();$('pt').textContent={abre:'Digite a senha',cria:'Crie uma senha de 4 números',repete:'Digite de novo para confirmar'}[m];$('pm').textContent=msg;$('pl').hidden=m==='cria';
- vol.hidden=!(aberto&&m!=='abre');vol.nextElementSibling.hidden=!vol.hidden;for(const d of['dlg','di','dc','dv','da','dl','dp','dq'])$(d).close();$('pin').hidden=false;document.body.classList.add('tr')}
+ vol.hidden=!(aberto&&m!=='abre');vol.nextElementSibling.hidden=!vol.hidden;for(const d of['dlg','di','dc','dv','da','dl','dp','dq'])$(d).close();$('po').hidden=m!=='abre'||!eu;if(eu)$('po').textContent=saud()+', '+eu.nome;const ja=!$('pin').hidden;$('pin').hidden=false;document.body.classList.add('tr');if(!ja)AP.parado(0,0);barra()}
 // "Não pedir mais neste celular": guarda só o código da senha atual. Trocar a senha faz todos os celulares pedirem de novo
 const lembra=v=>{try{if(v===undefined)return!!S.senha&&localStorage.lembra===S.senha.s;v?localStorage.lembra=v:localStorage.removeItem('lembra')}catch{return false}};
-function destrancar(){aberto=true;modo='';dig=novo='';$('pin').hidden=true;document.body.classList.remove('tr');requestAnimationFrame(anda);if(ready)recebe()}
+function destrancar(){aberto=true;modo='';dig=novo='';$('pin').hidden=true;document.body.classList.remove('tr');if(ready)draw();requestAnimationFrame(anda);if(ready)recebe()}
 async function tecla(k){if(!modo||modo==='espera')return;if(k==='v')return destrancar();if(k==='x'){dig=dig.slice(0,-1);return pts()}
  if(modo==='abre'&&Date.now()<ate){$('pm').textContent=`Muitas tentativas. Espere ${Math.ceil((ate-Date.now())/1000)} segundos.`;return}
  if(dig.length>3)return;dig+=k;pts();$('pm').textContent='';if(dig.length<4)return;
  const m=modo,p=dig;modo='espera';await new Promise(r=>setTimeout(r,120));
  if(m==='cria'){novo=p;return trancar('repete')}
  if(m==='repete'){if(p!==novo)return trancar('cria','Não bateu. Crie de novo.');const s=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16)).join('');const h=await emb(p,s);put('senha',{k:'senha',s,h});lembra($('pc').checked?s:'');destrancar();return toast('Senha criada. Vale para os dois celulares.')}
- const q=S.senha;if(q&&await emb(p,q.s)===q.h){erros=0;if($('pc').checked)lembra(q.s);return destrancar()}
+ const q=S.senha;if(q&&await emb(p,q.s)===q.h){erros=0;if($('pc').checked)lembra(q.s);modo='espera';$('pm').textContent='';AP.acende(4,1,'#4fcf7a');navigator.vibrate?.(15);if(!calmo.matches)await AP.anima('pula',430);if(modo!=='espera')return;document.body.classList.add('chega');setTimeout(()=>document.body.classList.remove('chega'),450);return destrancar()}
+ AP.acende(4,0,'#ff6b5e');navigator.vibrate?.([40,50,40]);$('pm').textContent='Senha errada';if(!calmo.matches)await AP.anima('treme',380);if(modo!=='espera')return;
  if(++erros>=5){erros=0;ate=Date.now()+30000;return trancar('abre','Muitas tentativas. Espere 30 segundos.')}trancar('abre','Senha errada. Tente de novo.')}
 $('pk').onclick=e=>{const b=e.target.closest('[data-k]');if(b)tecla(b.dataset.k)};
 addEventListener('keydown',e=>{if(!modo)return;if(/^\d$/.test(e.key))tecla(e.key);if(e.key==='Backspace')tecla('x')});
+// ---- Entrada: abertura, login e senha com o logo vivo
+const AP=Casal.arte($('pa')),AL=Casal.arte($('la')),saud=()=>{const h=new Date().getHours();return h<5||h>=18?'Boa noite':h<12?'Bom dia':'Boa tarde'};
+try{const c=localStorage.corMes;if(/^rgb\(\d+,\d+,\d+\)$/.test(c||''))document.documentElement.style.setProperty('--mes',c)}catch{}
+const AB=Casal.arte($('aa'),150);let abriu=false,soltou=false;const pronta=()=>{abriu=true;fechaAb()};
+// Sai quando a animação acabou E o app já sabe o que mostrar; o logo viaja até o lugar dele na tela seguinte
+function fechaAb(){const a=$('abre');if(!a||!abriu||!soltou||a.classList.contains('sai'))return;const al=!$('pin').hidden?$('pa'):!$('login').hidden?$('la'):null;
+ if(al&&al.clientWidth){const d=al.getBoundingClientRect(),o=$('aa').getBoundingClientRect(),B=AP.caixa,A=AB.caixa,z=Math.min(d.width/B[2],d.height/B[3])/Math.min(o.width/A[2],o.height/A[3]),p=a.firstElementChild,pr=p.getBoundingClientRect();p.style.transformOrigin=`${o.left+o.width/2-pr.left}px ${o.top+o.height/2-pr.top}px`;p.style.transform=`translate(${d.left+d.width/2-o.left-o.width/2}px,${d.top+d.height/2-o.top-o.height/2}px) scale(${z})`;a.classList.add('leva');a.style.transitionDelay='.2s'}else a.classList.add('zoom');
+ a.classList.add('sai');setTimeout(()=>{a.remove();draw()},540)}
+{const A=AB,rapido=calmo.matches||new URLSearchParams(location.search).has('recebido');const fim=()=>{if(soltou)return;soltou=true;$('abre')?.classList.add('n');fechaAb()};
+ if(rapido){A.parado(4,1);fim()}else{setTimeout(()=>$('abre')?.classList.add('n'),1020);A.abre().then(fim)}
+ $('abre').onclick=()=>{A.parado(4,1);fim()};setTimeout(()=>{soltou=true;pronta()},7000);barra()}
 let diaV=new Date().toDateString();
 function virou(){const d=new Date().toDateString();if(!ready||d===diaV)return;diaV=d;if(casaM&&casaM<now()){if(view===casaM)view=now();casaM=now()}draw()}
 setInterval(virou,60000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return saiu=Date.now();virou();marca();if(ready&&aberto&&S.senha&&!lembra()&&Date.now()-saiu>60000){aberto=false;trancar('abre')}});
 $('troca').onclick=()=>trancar('cria');
-const say=m=>{$('hero').hidden=$('fal').hidden=true;$('login').hidden=false;$('lm').textContent=m;$('pago').textContent=''};
+const say=m=>{$('login').append($('ins'));setTimeout(()=>{AL.pinta();barra();pronta()});$('hero').hidden=$('fal').hidden=true;$('login').hidden=false;$('lm').textContent=m;$('pago').textContent=''};
 let stop,tm;
 window.contas={
  fora(login){aba='contas';stop?.();stop=null;ready=false;destrancar();aberto=false;S={};busy={};ult=null;$('list').innerHTML='';$('falta').textContent='R$ –';escada(0,0);pinta(null);for(const i of['start','quick','inc','old','eu'])$(i).hidden=true;
   $('da').close();$('gg').hidden=false;$('gg').textContent='Entrar com Google';say('Entre com o Google para abrir a lista.');$('gg').onclick=()=>login().catch(e=>{if(!/closed|cancelled/.test(e.code))say('Não consegui entrar. Tente de novo.')})},
- dentro(d,email,sair,p){db=d;eu={id:p?.id||'x',nome:primeiro(p?.nome,email)};marcou=0;$('en').textContent=eu.nome;$('ei').textContent=eu.nome[0];$('eu').hidden=false;$('eu').setAttribute('aria-label',eu.nome+', abrir ajustes');base='casa';$('login').hidden=true;$('hero').hidden=false;$('ae').textContent=email;$('sair').onclick=()=>{lembra('');$('pc').checked=false;sair()};$('pago').textContent='Abrindo suas contas…';
+ dentro(d,email,sair,p){db=d;eu={id:p?.id||'x',nome:primeiro(p?.nome,email)};marcou=0;$('en').textContent=eu.nome;$('ei').textContent=eu.nome[0];$('eu').hidden=false;$('eu').setAttribute('aria-label',eu.nome+', abrir ajustes');base='casa';$('login').hidden=true;document.querySelector('main').prepend($('ins'));$('hero').hidden=false;$('ae').textContent=email;$('sair').onclick=()=>{lembra('');$('pc').checked=false;sair()};$('pago').textContent='Abrindo suas contas…';
   tm=setTimeout(()=>{if(!ready)$('pago').textContent='Está demorando. Confira a internet.'},10000);
   stop=db.collection(base).onSnapshot(s=>{if(!ready&&s.metadata.fromCache&&!s.docs.length)return;clearTimeout(tm);
    const N={};s.docs.forEach(x=>N[x.id]=clone(x.data()));ult={...N};Object.keys(busy).forEach(i=>{if(S[i])N[i]=S[i];else delete N[i]});S=N;
    if(!ready&&!N.senha&&s.metadata.fromCache)return;const f=!ready;ready=true;if(f){if(lembra())destrancar();else trancar(S.senha?'abre':'cria',S.senha?'':'Vale para os dois celulares.');navigator.storage?.persist?.().catch(()=>{})}
    if(f&&first&&!bills(view).length&&(bills(add(view,1)).length||(!Object.values(S).some(b=>b.k==='bill')&&new Date().getDate()>=20)))view=add(view,1);
-   casaM??=view;draw();marca();if($('da').open)quem()},e=>{clearTimeout(tm);$('eu').hidden=true;const ng=e.code==='permission-denied';$('gg').hidden=!ng;$('gg').textContent='Entrar com outro e-mail';$('gg').onclick=sair;say(ng?`O e-mail ${email} não tem acesso a esta lista. Entre com o e-mail certo.`:'Não consegui abrir as contas. Confira a internet e abra de novo.')})}};
+   casaM??=view;draw();pronta();marca();if($('da').open)quem()},e=>{clearTimeout(tm);$('eu').hidden=true;const ng=e.code==='permission-denied';$('gg').hidden=!ng;$('gg').textContent='Entrar com outro e-mail';$('gg').onclick=sair;say(ng?`O e-mail ${email} não tem acesso a esta lista. Entre com o e-mail certo.`:'Não consegui abrir as contas. Confira a internet e abra de novo.')})}};
 // Botão voltar do celular: fecha o que estiver aberto e volta para Contas, sem sair do app
 {let preso=false;const prende=()=>{if(!preso){preso=true;history.pushState({casal:1},'')}};addEventListener('pointerdown',prende,true);
  addEventListener('popstate',()=>{preso=false;const d=[...document.querySelectorAll('dialog[open]')].at(-1);if($('cena'))Casal.fecha();else if(d)d.close();else if(!modo&&ready&&aba!=='contas')vai('contas');prende()})}
